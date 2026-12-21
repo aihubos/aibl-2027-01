@@ -27,6 +27,8 @@
       --red-bg: #FFEBEE;
       --pink: #DB2777;
       --pink-bg: #FCE7F3;
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
       --border: #E5E8EB;
       --radius-lg: 22px;
       --radius-md: 16px;
@@ -223,6 +225,7 @@
     .b-purple { background: var(--purple-bg); color: var(--purple); }
     .b-red { background: var(--red-bg); color: var(--red); }
     .b-pink { background: var(--pink-bg); color: var(--pink); }
+    .b-indigo { background: var(--indigo-bg); color: var(--indigo); }
     .b-gray { background: #F2F4F6; color: var(--text-secondary); }
 
     /* Price Table */
@@ -557,6 +560,7 @@
     .ev.existing { background: #E5E8EB; color: #4E5968; }
     .ev.warn { background: var(--red-bg); color: var(--red); }
     .ev.influencer { background: var(--pink-bg); color: var(--pink); }
+    .ev.online { background: var(--indigo-bg); color: var(--indigo); }
     .ev.hidden { display: none; }
 
     /* Callout & Roadmap */
@@ -699,6 +703,13 @@
               <td>소규모</td>
               <td class="pt-cost">무료 <span class="tag-confirmed">확정</span></td>
               <td>매월 1일 공지 · Aside + Grok 설치 입문 체험</td>
+            </tr>
+            <tr>
+              <td class="pt-name">격주 온라인 미팅</td>
+              <td>격주 목 20:00~22:00 (2시간 · 온라인)</td>
+              <td>오픈 (지역 무관)</td>
+              <td class="pt-cost">무료 <span class="tag-confirmed">커뮤니티</span></td>
+              <td>1/7·1/21, 2/11·2/25 · 직장인·타 지역 모임원 소통·공유</td>
             </tr>
             <tr>
               <td class="pt-name">모각코 (모여서 각자 코딩)</td>
@@ -852,7 +863,7 @@
               <td class="day-col">목</td>
               <td><span class="slot-chip b-teal">모각코 오전반</span><span class="slot-meta">09:00~13:00 (4시간 · 5,000원)</span></td>
               <td><span class="slot-chip b-teal">모각코 오후반</span><span class="slot-meta">14:00~18:00 (4시간 · 5,000원)</span></td>
-              <td><span class="slot-chip b-green">월 1회 무료 설치반 (평일)</span><span class="slot-meta">19:30~21:30 · 1/14(목), 2/4(목)</span></td>
+              <td><span class="slot-chip b-indigo">격주 온라인 미팅</span> <span class="slot-chip b-green">무료설치(월1)</span><span class="slot-meta">온라인 20:00(1/7·21, 2/11·25) / 설치 19:30(1/14, 2/4)</span></td>
             </tr>
             <tr>
               <td class="day-col">금</td>
@@ -897,6 +908,7 @@
           <button class="filter-btn" data-filter="influencer">인플루언서반</button>
           <button class="filter-btn" data-filter="free">무료 설치반</button>
           <button class="filter-btn" data-filter="mogakko">모각코</button>
+          <button class="filter-btn" data-filter="online">온라인 미팅</button>
           <button class="filter-btn" data-filter="oneday">원데이</button>
           <button class="filter-btn" data-filter="coaching">1:1 코칭</button>
           <button class="filter-btn" data-filter="existing">기존 일정</button>
