@@ -592,7 +592,7 @@
               <div class="price-line"><span class="price">120,000</span><span class="price-unit">원</span><span class="tag">회당 3만 원 꼴</span></div>
               <ul class="facts">
                 <li><span class="k">구성</span><span class="v"><b>주 1회 2시간 × 4회</b></span></li>
-                <li><span class="k">반</span><span class="v">화 오전 10:00 · 화 저녁 19:00 · 토 오후 13:30</span></li>
+                <li><span class="k">반</span><span class="v">화 오전 10:00 · 화 저녁 19:00 · 토 오전 10:00 (4기 1차시 13:30)</span></li>
                 <li><span class="k">개강</span><span class="v">4기 1/5(화) · 1/9(토) · 5기 2/16(화) · 2/20(토)</span></li>
                 <li><span class="k">정원</span><span class="v">5명 내외</span></li>
               </ul>
@@ -636,7 +636,7 @@
                   <tr data-go="p-online"><td class="t-name">격주 온라인 미팅</td><td class="t-price">무료</td><td class="t-status"><span class="status st-com">커뮤니티</span></td><td class="t-sch" data-k="일정">격주 목 20:00~22:00 (1/7·1/21, 2/11·2/25)</td><td class="t-pt" data-k="포인트">지역 무관 온라인 소통 · 활용 공유</td></tr>
                   <tr data-go="p-mogakco"><td class="t-name">모각코</td><td class="t-price">5,000원</td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">매주 목 오전 09~13시 / 오후 14~18시</td><td class="t-pt" data-k="포인트">공간·음료 실비 · 각자 집중 작업 (강의 아님)</td></tr>
                   <tr data-go="p-oneday"><td class="t-name">하루 완성 원데이 (1~4강)</td><td class="t-price">150,000원<small>얼리버드 120,000원 (~1/3)</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">총 6시간 (09:00~12:00 / 13:30~16:30) · 주말 1/10, 2/21 · 평일 1/13, 2/17</td><td class="t-pt" data-k="포인트">정원 4~6명 · 1월 ~1/3(일) 23:59 / 2월~ D-7 자정</td></tr>
-                  <tr data-go="p-regular"><td class="t-name">4주 정규 입문반</td><td class="t-price">120,000원<small>회당 3만 원 꼴</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">주 1회 2시간 × 4회 (화 10:00 · 화 19:00 · 토 13:30)</td><td class="t-pt" data-k="포인트">정원 5명 내외 · Grok 구독료 별도</td></tr>
+                  <tr data-go="p-regular"><td class="t-name">4주 정규 입문반</td><td class="t-price">120,000원<small>회당 3만 원 꼴</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">주 1회 2시간 × 4회 (화 10:00 · 화 19:00 · 토 10:00, 4기 1차시 13:30)</td><td class="t-pt" data-k="포인트">정원 5명 내외 · Grok 구독료 별도</td></tr>
                   <tr data-go="p-coaching"><td class="t-name">1:1 맞춤 코칭</td><td class="t-price">40,000원<small>1시간 · 30분 2만</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">월 · 수 낮 예약제 · 1명</td><td class="t-pt" data-k="포인트">쿠폰제: 5h→1h 무료 · 10h→2h 무료</td></tr>
                   <tr data-go="p-influencer"><td class="t-name">인플루언서반 (4주)</td><td class="t-price">20~24만 원<small>수료생 우대 18만 원</small></td><td class="t-status"><span class="status st-rev">검토 중</span></td><td class="t-sch" data-k="일정">개강 일정 추후 확정 · 정원 4명 이내</td><td class="t-pt" data-k="포인트">블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 AI 자동화</td></tr>
                 </tbody>
@@ -826,7 +826,7 @@
       E('regular', '10:00~12:00', `${gen}기 화 오전 ${n}차시${note}`, `${gen}기 화오전 ${n}`, '4주 정규 입문반 · 주 1회 2시간'),
       E('regular', '19:00~21:00', `${gen}기 화 저녁 ${n}차시${note}`, `${gen}기 화저녁 ${n}`, '4주 정규 입문반 · 주 1회 2시간')
     ];
-    const SAT = (gen, n, note = '') => E('regular', '13:30~15:30', `${gen}기 주말반 ${n}차시${note}`, `${gen}기 주말 ${n}`, '4주 정규 입문반 · 토 오후');
+    const SAT = (gen, n, note = '', time = '10:00~12:00') => E('regular', time, `${gen}기 주말반 ${n}차시${note}`, `${gen}기 주말 ${n}`, time.startsWith('10:') ? '4주 정규 입문반 · 토 오전' : '4주 정규 입문반 · 토 오후');
 
     const MONTHS = [
       {
@@ -838,7 +838,7 @@
           5:  TUE(4, 1, ' (개강)'),
           6:  [E('regular', '10:00', '3기 4차시 종강 (오전)', '3기 종강', '3기 마지막 수업'), E('regular', '19:00', '3기 4차시 종강 (저녁)', '3기 종강', '3기 마지막 수업')],
           7:  [...MOGA(), ONLINE(1)],
-          9:  [E('regular', '10:00', '3기 주말 종강', '3기 주말 종강', '3기 주말반 마지막 수업'), SAT(4, 1, ' (개강)')],
+          9:  [E('regular', '10:00', '3기 주말 종강', '3기 주말 종강', '3기 주말반 마지막 수업'), SAT(4, 1, ' (개강)', '13:30~15:30')],
           10: ONEDAY('주말', ' · 등산 휴무'),
           12: TUE(4, 2),
           13: ONEDAY('평일'),
@@ -927,7 +927,7 @@
       { d: '수', items: [R('coaching', '1:1 코칭', '낮 예약제'), R('oneday', '원데이 (평일)', '월 1회 · 09:00~16:30')] },
       { d: '목', items: [R('mogakco', '모각코', '09~13 / 14~18'), R('online', '온라인 미팅', '격주 20:00~22:00'), R('free', '무료 설치 (평일)', '월 1회 · 19:00')] },
       { d: '금', items: [R('etc', '정기 일정 없음', '여유 · 개별 업무')] },
-      { d: '토', cls: 'sat', items: [R('regular', '정규반 주말', '13:30~15:30')] },
+      { d: '토', cls: 'sat', items: [R('regular', '정규반 주말', '10:00~12:00 (4기 1차시 13:30)')] },
       { d: '일', cls: 'sun', items: [R('etc', '등산 모임', '08:00'), R('free', '무료 설치 (주말)', '월 1회 · 15:30'), R('oneday', '원데이 (주말)', '월 1회 · 09:00~16:30')] }
     ];
 
