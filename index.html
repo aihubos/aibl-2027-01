@@ -466,6 +466,16 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+  
+    .live-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; margin: 0 0 14px; border-radius: 14px; background: #F2F6FF; border: 1px solid #D9E6FF; font-size: 13px; color: #191F28; }
+    .live-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: #16A34A; box-shadow: 0 0 0 3px rgba(22,163,74,.18); display: inline-block; }
+    .live-dot.loading { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,.2); }
+    .live-dot.err { background: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,.2); }
+    .live-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-btn { appearance: none; border: 1px solid #D1D6DB; background: #fff; color: #333D4B; font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s; }
+    .live-btn:hover { background: #F9FAFB; border-color: #B0B8C1; }
+    .live-btn.primary { border-color: #3182F6; color: #1B64DA; background: #fff; }
   </style>
 </head>
 <body>
@@ -650,10 +660,25 @@
             </div>
           </div>
 
+          <div class="live-bar" id="live-bar">
+            <div class="live-status">
+              <span class="live-dot loading" id="live-dot" aria-hidden="true"></span>
+              <span id="live-text">구글 캘린더 실시간 일정 불러오는 중…</span>
+            </div>
+            <div class="live-actions">
+              <button type="button" class="live-btn" id="live-refresh">새로고침</button>
+              <a class="live-btn primary" href="https://calendar.google.com/calendar/u/0?cid=YWlidWlsZGVyc2xhYi5rckBnbWFpbC5jb20" target="_blank" rel="noopener">구글 캘린더 구독 ↗</a>
+            </div>
+          </div>
+
           <div class="cal-controls">
             <div class="seg" role="group" aria-label="월 선택">
               <button type="button" data-month="0" aria-pressed="true">2027년 1월 (4기)</button>
               <button type="button" data-month="1" aria-pressed="false">2027년 2월 (5기)</button>
+            </div>
+            <div class="seg" role="group" aria-label="일정 기준">
+              <button type="button" data-src="live" aria-pressed="true">구글 캘린더 실시간</button>
+              <button type="button" data-src="plan" aria-pressed="false">1·2월 기획안</button>
             </div>
             <div class="seg" role="group" aria-label="보기 방식">
               <button type="button" data-cview="cal" aria-pressed="true">달력 보기</button>
@@ -910,7 +935,11 @@
     const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
     /* ───────── State ───────── */
-    const state = { month: 0, view: 'cal', filter: 'all', day: null, rec: 0, od: 'regular', pkg: 1, step: 0 };
+    const CAL_API = 'https://aibl-calendar-sync.report-request-board.workers.dev/?start=2027-01-01&end=2027-02-28';
+    const PLAN_MONTHS = MONTHS;
+    let LIVE_MONTHS = null;
+    const state = { month: 0, view: 'cal', src: 'live', filter: 'all', day: null, rec: 0, od: 'regular', pkg: 1, step: 0 };
+    const activeMonths = () => (state.src === 'live' && LIVE_MONTHS) ? LIVE_MONTHS : PLAN_MONTHS;
     const matches = (ev) => state.filter === 'all' || ev.cat === state.filter;
 
     /* ───────── Recommender ───────── */
@@ -1000,7 +1029,7 @@
     const filtersEl = $('#filters');
     const FILTERS = [['all', '전체'], ...Object.entries(CATS)];
     function renderFilters() {
-      const evs = Object.values(MONTHS[state.month].events).flat();
+      const evs = Object.values(activeMonths()[state.month].events).flat();
       filtersEl.innerHTML = FILTERS.map(([k, label]) => {
         const n = k === 'all' ? evs.length : evs.filter((e) => e.cat === k).length;
         return `<button type="button" class="fpill ${k === 'all' ? '' : 'c-' + k}" data-filter="${k}" aria-pressed="${state.filter === k}">${k === 'all' ? '' : '<i></i>'}${esc(label)}<span class="cnt">${n}</span></button>`;
@@ -1013,15 +1042,53 @@
     $('#legend').innerHTML = Object.entries(CATS).map(([k, l]) => `<span class="c-${k}"><i></i>${esc(l)}</span>`).join('');
 
     const mBtns = $$('[data-month]');
+    const sBtns = $$('[data-src]');
     const vBtns = $$('[data-cview]');
     function syncCalControls() {
       press(mBtns, mBtns[state.month]);
+      press(sBtns, sBtns.find((b) => b.dataset.src === state.src));
       press(vBtns, vBtns.find((b) => b.dataset.cview === state.view));
       $('#cv-cal').hidden = state.view !== 'cal';
       $('#cv-list').hidden = state.view !== 'list';
     }
     mBtns.forEach((b) => b.addEventListener('click', () => { state.month = +b.dataset.month; state.day = null; syncCalControls(); renderCal(); }));
+    sBtns.forEach((b) => b.addEventListener('click', () => { state.src = b.dataset.src; state.day = null; syncCalControls(); renderCal(); }));
     vBtns.forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.cview; syncCalControls(); renderCal(); }));
+
+    function buildLiveMonths(events) {
+      const m0 = { y: 2027, m: 0, label: '2027년 1월', gen: '4기', holidays: { 1: '새해 첫날' }, events: {} };
+      const m1 = { y: 2027, m: 1, label: '2027년 2월', gen: '5기', holidays: { 7: '설날 연휴', 8: '설날 연휴', 9: '대체공휴일' }, events: {} };
+      for (const ev of events) {
+        const [yy, mm, dd] = ev.date.split('-').map(Number);
+        const target = (yy === 2027 && mm === 1) ? m0 : (yy === 2027 && mm === 2) ? m1 : null;
+        if (!target) continue;
+        if (!target.events[dd]) target.events[dd] = [];
+        target.events[dd].push(E(ev.cat || 'etc', ev.time || '', ev.title || '', ev.short || ev.title || '', ev.desc || ''));
+      }
+      return [m0, m1];
+    }
+
+    async function fetchLiveCalendar() {
+      const dot = $('#live-dot');
+      const txt = $('#live-text');
+      dot.className = 'live-dot loading';
+      txt.textContent = '구글 캘린더 실시간 일정 불러오는 중…';
+      try {
+        const res = await fetch(CAL_API + '&_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.events)) throw new Error('invalid payload');
+        LIVE_MONTHS = buildLiveMonths(data.events);
+        const hhmm = (data.updatedAt || '').slice(11, 16) || '';
+        dot.className = 'live-dot';
+        txt.textContent = `구글 캘린더 실시간 연동됨 · ${hhmm} KST 기준 (${data.count}건)`;
+        renderCal();
+      } catch (e) {
+        dot.className = 'live-dot err';
+        txt.textContent = '실시간 연동 일시 오류 — 1·2월 기획안으로 표시 중';
+      }
+    }
+    $('#live-refresh').addEventListener('click', fetchLiveCalendar);
 
     const dayInfo = (M, d) => {
       const dow = new Date(M.y, M.m, d).getDay();
@@ -1035,7 +1102,7 @@
     }
 
     function renderCal() {
-      const M = MONTHS[state.month];
+      const M = activeMonths()[state.month];
       const first = new Date(M.y, M.m, 1).getDay();
       const days = new Date(M.y, M.m + 1, 0).getDate();
       state.day = pickDefaultDay(M, days);
@@ -1075,7 +1142,7 @@
       </li>`;
 
     function renderDetail() {
-      const M = MONTHS[state.month];
+      const M = activeMonths()[state.month];
       const d = state.day;
       const { dow, hol, evs } = dayInfo(M, d);
       const n = evs.filter(matches).length;
@@ -1088,7 +1155,7 @@
     }
 
     function renderList() {
-      const M = MONTHS[state.month];
+      const M = activeMonths()[state.month];
       const days = new Date(M.y, M.m + 1, 0).getDate();
       let html = '';
       for (let d = 1; d <= days; d++) {
@@ -1155,6 +1222,7 @@
     renderPkg();
     syncCalControls();
     renderCal();
+    fetchLiveCalendar();
     renderStep();
   })();
   </script>
