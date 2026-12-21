@@ -3,1211 +3,1161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 빌더스 랩 · 2027년 1·2월 커리큘럼, 가격표 & 운영 일정표</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <title>AI 빌더스 랩 · 2027년 1·2월 프로그램 & 일정 안내</title>
+  <meta name="description" content="AI 빌더스 랩 2027년 1·2월 프로그램, 가격표, 인터랙티브 일정 달력, 4주 정규 입문 커리큘럼 안내. 동탄 오피스 · 성인 소규모 실습 커뮤니티." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/png" href="./assets/ai-builders-lab-symbol.png" />
+  <link rel="apple-touch-icon" href="./assets/ai-builders-lab-symbol.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --bg: #F2F4F6;
-      --surface: #FFFFFF;
-      --surface-soft: #F9FAFB;
-      --text-primary: #191F28;
-      --text-secondary: #4E5968;
-      --text-tertiary: #8B95A1;
+      --grey-50: #F9FAFB;
+      --grey-100: #F2F4F6;
+      --grey-200: #E5E8EB;
+      --grey-300: #D1D6DB;
+      --grey-500: #8B95A1;
+      --grey-600: #6B7684;
+      --grey-700: #4E5968;
+      --grey-900: #191F28;
       --blue: #3182F6;
+      --blue-dark: #1B64DA;
       --blue-bg: #E8F3FF;
-      --green: #03B26C;
-      --green-bg: #E8FAF3;
-      --teal: #0F766E;
-      --teal-bg: #CCFBF1;
-      --orange: #B45309;
-      --orange-bg: #FEF3C7;
-      --purple: #6D28D9;
-      --purple-bg: #F3E8FF;
       --red: #F04452;
-      --red-bg: #FFEBEE;
-      --pink: #DB2777;
-      --pink-bg: #FCE7F3;
-      --indigo: #4F46E5;
-      --indigo-bg: #EEF2FF;
-      --border: #E5E8EB;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --shadow: 0 2px 12px rgba(25, 31, 40, 0.04);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(0, 27, 55, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 27, 55, 0.08);
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --nav-h: 64px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    /* Category palette (text colors all >= 4.5:1 on their tint) */
+    .c-regular  { --c: #1B64DA; --cbg: #E8F3FF; --dot: #3182F6; }
+    .c-oneday   { --c: #B54A00; --cbg: #FFF1E3; --dot: #FF8A00; }
+    .c-free     { --c: #027A48; --cbg: #E3F8EE; --dot: #03B26C; }
+    .c-online   { --c: #5B2FC2; --cbg: #F0EBFF; --dot: #7B4DFF; }
+    .c-mogakco  { --c: #066A73; --cbg: #DFF5F5; --dot: #0BA5B0; }
+    .c-coaching { --c: #B3175A; --cbg: #FDE8F0; --dot: #F0468C; }
+    .c-etc      { --c: #4E5968; --cbg: #F2F4F6; --dot: #8B95A1; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      background: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 72px;
-    }
-
-    /* Sticky Top Nav */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(242, 244, 246, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(229, 232, 235, 0.75);
-    }
-    .nav-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--blue);
-    }
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-links a:hover {
-      background: var(--surface);
-      color: var(--blue);
-    }
-
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 24px 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Hero Card */
-    .hero {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
-    }
-    .eyebrow-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--blue-bg);
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-    .eyebrow.green {
-      background: var(--green-bg);
-      color: #027A48;
-    }
-    .hero h1 {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.28;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 720px;
-    }
-    .hero-stats {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .stat-box {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-    .stat-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      margin-bottom: 4px;
-    }
-    .stat-value {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-    }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    /* Section Card */
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 72px;
-    }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .section-head h2 {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-    .section-head p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .b-blue { background: var(--blue-bg); color: var(--blue); }
-    .b-green { background: var(--green-bg); color: #027A48; }
-    .b-teal { background: var(--teal-bg); color: var(--teal); }
-    .b-orange { background: var(--orange-bg); color: var(--orange); }
-    .b-purple { background: var(--purple-bg); color: var(--purple); }
-    .b-red { background: var(--red-bg); color: var(--red); }
-    .b-pink { background: var(--pink-bg); color: var(--pink); }
-    .b-indigo { background: var(--indigo-bg); color: var(--indigo); }
-    .b-gray { background: #F2F4F6; color: var(--text-secondary); }
-
-    /* Price Table */
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .price-card {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border: 1.5px solid transparent;
-    }
-    .price-card.featured {
-      background: #F4F9FF;
-      border-color: rgba(49, 130, 246, 0.35);
-    }
-    .price-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .price-name {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .price-amount {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.03em;
-    }
-    .price-amount span {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-left: 4px;
-    }
-    .price-meta {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--blue);
-    }
-    .price-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-    .price-note {
-      margin-top: 4px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-      color: var(--text-tertiary);
-    }
-
-    /* Track Grid */
-    .track-grid {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .track-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      background: #fff;
-    }
-    .track-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 8px 0 4px;
-    }
-    .track-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* 4-week Curriculum */
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .week-card {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .week-num {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--blue);
-    }
-    .week-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-    }
-    .week-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-    .week-list li::before {
-      content: "· ";
-      font-weight: 800;
-      color: var(--blue);
-    }
-
-    /* Weekly Timetable */
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-    }
-    table.tt {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 740px;
-      font-size: 13px;
-    }
-    table.tt th, table.tt td {
-      padding: 13px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    table.tt th {
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
-    }
-    table.tt tr:last-child td { border-bottom: none; }
-    .price-table-wrap {
-      margin-top: 18px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-    }
-    table.pt {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      font-size: 13.5px;
-    }
-    table.pt th, table.pt td {
-      padding: 13px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    table.pt th {
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
-    }
-    table.pt tr:last-child td { border-bottom: none; }
-    table.pt tr.highlight { background: #F8FBFF; }
-    .pt-name { font-weight: 800; color: var(--text-primary); }
-    .pt-cost { font-weight: 800; color: var(--blue); white-space: nowrap; }
-    .tag-confirmed {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      background: var(--blue-bg); color: var(--blue);
-      padding: 2px 7px; border-radius: 999px; margin-left: 4px;
-    }
-    .tag-est {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      background: #F2F4F6; color: var(--text-secondary);
-      padding: 2px 7px; border-radius: 999px; margin-left: 4px;
-    }
-    .day-col {
-      font-weight: 800;
-      color: var(--text-primary);
-      white-space: nowrap;
-      width: 60px;
-    }
-    .slot-chip {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      margin-bottom: 4px;
-    }
-    .slot-meta {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* Month Tabs & Filter Pills */
-    .cal-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .month-tabs {
-      display: inline-flex;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-    .month-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .month-tab.active {
-      background: var(--surface);
-      color: var(--blue);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      border: none;
-      background: var(--bg);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .filter-btn.active {
-      background: var(--text-primary);
-      color: #FFFFFF;
-    }
-
-    .cal-grid-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(130px, 1fr));
-      gap: 8px;
-      min-width: 910px;
-    }
-    .cal-dow {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-tertiary);
-      padding: 6px 0;
-    }
-    .cal-dow.sun { color: var(--red); }
-    .cal-dow.sat { color: var(--blue); }
-    .cal-cell {
-      background: var(--surface-soft);
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      min-height: 118px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      border: 1px solid transparent;
-    }
-    .cal-cell.empty {
-      background: transparent;
-      min-height: 0;
-    }
-    .cal-cell.has-warn {
-      border-color: rgba(240, 68, 82, 0.38);
-      background: #FFF9FA;
-    }
-    .cal-cell.holiday {
-      background: #FFF7F7;
-    }
-    .cal-date {
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .cal-date.sun { color: var(--red); }
-    .cal-date.sat { color: var(--blue); }
-    .ev {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 7px;
-      border-radius: 8px;
-      line-height: 1.32;
-    }
-    .ev-time {
-      display: block;
-      font-size: 10.5px;
-      opacity: 0.85;
-      font-weight: 700;
-    }
-    .ev.regular { background: var(--blue-bg); color: #1B64DA; }
-    .ev.free { background: var(--green-bg); color: #027A48; }
-    .ev.mogakko { background: var(--teal-bg); color: var(--teal); }
-    .ev.oneday { background: var(--orange-bg); color: var(--orange); }
-    .ev.coaching { background: var(--purple-bg); color: var(--purple); }
-    .ev.existing { background: #E5E8EB; color: #4E5968; }
-    .ev.warn { background: var(--red-bg); color: var(--red); }
-    .ev.influencer { background: var(--pink-bg); color: var(--pink); }
-    .ev.online { background: var(--indigo-bg); color: var(--indigo); }
-    .ev.hidden { display: none; }
-
-    /* Callout & Roadmap */
-    .callout {
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin-top: 14px;
-      font-size: 13.5px;
-    }
-    .callout.warn-box { background: var(--red-bg); color: #991B1B; }
-    .callout.info-box { background: var(--blue-bg); color: #1E40AF; }
-    .callout.teal-box { background: var(--teal-bg); color: #115E59; }
-    .callout strong { font-weight: 800; }
-
-    .roadmap {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .rm-card {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 18px;
-    }
-    .rm-date {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 6px;
-    }
-    .rm-title {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--grey-100);
+      color: var(--grey-900);
       font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 6px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
-    .rm-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid rgba(49, 130, 246, 0.45); outline-offset: 2px; border-radius: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ───────── Nav ───────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-logo img { height: 30px; width: auto; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; font-size: 15px; font-weight: 600; color: var(--grey-700);
+      padding: 8px 14px; border-radius: var(--radius-sm); transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .nav-links a:hover { background: var(--grey-100); color: var(--grey-900); }
+    .nav-cta {
+      display: none; text-decoration: none; font-size: 14px; font-weight: 700; color: #fff; background: var(--blue);
+      padding: 9px 14px; border-radius: var(--radius-sm);
     }
 
-    footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-tertiary);
-      margin-top: 28px;
-      padding: 0 20px;
+    /* ───────── Hero ───────── */
+    .hero { background: #fff; padding: 64px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px;
+      background: var(--blue-bg); color: var(--blue-dark); font-weight: 700; font-size: 14px;
     }
+    .eyebrow img { width: 20px; height: 20px; object-fit: contain; }
+    .hero h1 { font-size: 44px; line-height: 1.3; font-weight: 800; letter-spacing: -0.035em; margin: 20px 0 14px; }
+    .hero h1 .accent { color: var(--blue); }
+    .hero-sub { font-size: 18px; color: var(--grey-700); font-weight: 500; }
+    .hero-sub b { color: var(--grey-900); font-weight: 700; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-stats span {
+      font-size: 14px; font-weight: 600; color: var(--grey-700); background: var(--grey-100);
+      padding: 8px 14px; border-radius: 999px;
+    }
+    .hero-stats b { color: var(--grey-900); }
 
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero-stats, .week-grid { grid-template-columns: repeat(2, 1fr); }
-      .price-grid, .track-grid, .roadmap { grid-template-columns: 1fr; }
+    .finder { margin-top: 40px; background: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--radius-xl); padding: 28px; }
+    .finder-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .finder h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .finder-hint { font-size: 14px; color: var(--grey-600); font-weight: 500; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px; background: #fff; border: 1.5px solid var(--grey-200);
+      font-size: 16px; font-weight: 700; color: var(--grey-700);
+      transition: all .2s var(--ease);
     }
-    @media (max-width: 560px) {
-      .container { padding: 16px 14px 0; gap: 14px; }
-      .hero { padding: 24px 20px; }
-      .hero h1 { font-size: 22px; }
-      .card { padding: 22px 18px; }
-      .section-head h2 { font-size: 18px; }
-      .hero-stats, .week-grid { grid-template-columns: 1fr; }
-      .nav-inner { padding: 10px 14px; }
+    .chip:hover { border-color: var(--grey-300); color: var(--grey-900); transform: translateY(-1px); }
+    .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(49, 130, 246, 0.28); }
+    .chip .n { font-size: 13px; opacity: .7; font-weight: 800; }
+
+    .rec {
+      margin-top: 18px; background: #fff; border-radius: var(--radius-lg); padding: 24px 26px;
+      box-shadow: var(--shadow-md); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+    }
+    .rec-label { font-size: 14px; font-weight: 700; color: var(--blue); }
+    .rec-name { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0 12px; }
+    .rec-rows { display: grid; gap: 8px; }
+    .rec-row { display: grid; grid-template-columns: 72px 1fr; gap: 12px; font-size: 16px; }
+    .rec-row dt { color: var(--grey-600); font-weight: 600; }
+    .rec-row dd { color: var(--grey-900); font-weight: 600; }
+    .rec-row dd .price { font-size: 18px; font-weight: 800; }
+    .rec-row dd .sub { color: var(--grey-600); font-weight: 500; }
+    .rec-actions { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+    .anim-in { animation: fadeUp .35s var(--ease); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 50px; padding: 0 20px; border-radius: var(--radius-md); font-size: 16px; font-weight: 700;
+      transition: background .2s var(--ease), transform .1s; text-decoration: none; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-secondary { background: var(--blue-bg); color: var(--blue-dark); }
+    .btn-secondary:hover { background: #D6E8FF; }
+
+    /* ───────── Sections ───────── */
+    main { padding: 24px 0 8px; }
+    .section { padding: 16px 0; scroll-margin-top: calc(var(--nav-h) + 8px); }
+    .panel { background: #fff; border-radius: var(--radius-xl); padding: 40px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .sec-kicker { font-size: 15px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    .sec-title { font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.35; }
+    .sec-desc { font-size: 16px; color: var(--grey-700); margin-top: 8px; }
+
+    .seg { display: inline-flex; background: var(--grey-100); border-radius: var(--radius-md); padding: 4px; gap: 2px; max-width: 100%; }
+    .seg button {
+      height: 40px; padding: 0 16px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; color: var(--grey-600);
+      transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); white-space: nowrap;
+    }
+    .seg button:hover { color: var(--grey-900); }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--grey-900); box-shadow: var(--shadow-sm), 0 2px 6px rgba(0, 27, 55, 0.06); }
+    .seg.sm { align-self: flex-start; }
+    .seg.sm button { height: 34px; padding: 0 12px; font-size: 14px; }
+
+    /* Status pills */
+    .status { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .st-ok { background: #E3F8EE; color: #027A48; }
+    .st-com { background: #F0EBFF; color: #5B2FC2; }
+    .st-rev { background: #FFF1E3; color: #B54A00; }
+
+    /* ───────── Program cards ───────── */
+    .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .pcard {
+      border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 26px; background: #fff;
+      display: flex; flex-direction: column; gap: 16px; scroll-margin-top: calc(var(--nav-h) + 24px);
+      transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
+    }
+    .pcard:hover { box-shadow: var(--shadow-md); }
+    .pcard.wide { grid-column: 1 / -1; }
+    .pcard.flash { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.18); }
+    .pcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pcard-num { font-size: 14px; font-weight: 700; color: var(--grey-500); }
+    .pcard h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+    .pcard h3 small { font-size: 15px; color: var(--grey-600); font-weight: 600; margin-left: 4px; }
+    .price-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .price { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; transition: color .2s; }
+    .price-unit { font-size: 16px; font-weight: 700; color: var(--grey-700); }
+    .price-was { font-size: 16px; color: var(--grey-500); text-decoration: line-through; font-weight: 600; }
+    .price-save { font-size: 14px; font-weight: 800; color: var(--red); background: #FFEEEF; padding: 3px 8px; border-radius: 6px; }
+    .facts { list-style: none; display: grid; gap: 10px; border-top: 1px solid var(--grey-100); padding-top: 16px; }
+    .facts li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; font-size: 15.5px; line-height: 1.55; }
+    .facts .k { color: var(--grey-600); font-weight: 600; }
+    .facts .v { color: var(--grey-900); font-weight: 500; }
+    .facts .v b { font-weight: 700; }
+    .note { font-size: 14px; color: var(--grey-600); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 13px; font-weight: 600; color: var(--grey-700); background: var(--grey-100); padding: 4px 10px; border-radius: 6px; }
+
+    .calc { background: var(--grey-50); border-radius: var(--radius-md); padding: 16px; display: grid; gap: 14px; }
+    .calc-title { font-size: 14px; font-weight: 700; color: var(--grey-700); }
+    .pkg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .pkg button {
+      background: #fff; border: 1.5px solid var(--grey-200); border-radius: var(--radius-sm); padding: 10px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; transition: all .2s var(--ease);
+    }
+    .pkg button b { font-size: 16px; font-weight: 800; }
+    .pkg button span { font-size: 12.5px; color: var(--grey-600); font-weight: 600; }
+    .pkg button:hover { border-color: var(--grey-300); }
+    .pkg button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-bg); }
+    .pkg button[aria-pressed="true"] b { color: var(--blue-dark); }
+    .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .calc-out div { background: #fff; border-radius: var(--radius-sm); padding: 12px; }
+    .calc-out dt { font-size: 13px; color: var(--grey-600); font-weight: 600; }
+    .calc-out dd { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .calc-out .save dd { color: var(--red); }
+
+    /* Compare table */
+    .tbl-wrap { border: 1px solid var(--grey-200); border-radius: var(--radius-lg); overflow: hidden; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+    .cmp th, .cmp td { text-align: left; padding: 16px 18px; vertical-align: top; border-bottom: 1px solid var(--grey-200); }
+    .cmp thead th { background: var(--grey-50); font-size: 14px; color: var(--grey-600); font-weight: 700; }
+    .cmp tbody tr:last-child td { border-bottom: 0; }
+    .cmp tbody tr { transition: background .15s; cursor: pointer; }
+    .cmp tbody tr:hover { background: var(--grey-50); }
+    .cmp .t-name { font-weight: 800; font-size: 16px; color: var(--grey-900); }
+    .cmp .t-price { font-weight: 800; font-size: 16px; color: var(--grey-900); }
+    .cmp .t-price small { display: block; font-size: 13px; font-weight: 600; color: var(--grey-600); }
+    .cmp td { color: var(--grey-700); }
+    .cmp col.c1 { width: 19%; } .cmp col.c2 { width: 16%; } .cmp col.c3 { width: 11%; } .cmp col.c4 { width: 28%; } .cmp col.c5 { width: 26%; }
+
+    /* ───────── Calendar ───────── */
+    .cal-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .fpill {
+      display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px;
+      border: 1.5px solid var(--grey-200); background: #fff; font-size: 14.5px; font-weight: 700; color: var(--grey-700);
+      transition: all .2s var(--ease);
+    }
+    .fpill i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--grey-900)); }
+    .fpill .cnt { font-size: 12.5px; color: var(--grey-500); font-weight: 700; }
+    .fpill:hover { border-color: var(--grey-300); }
+    .fpill[aria-pressed="true"] { background: var(--grey-900); border-color: var(--grey-900); color: #fff; }
+    .fpill[aria-pressed="true"] .cnt { color: rgba(255, 255, 255, 0.7); }
+    .fpill[aria-pressed="true"] i { box-shadow: 0 0 0 2px #fff; }
+
+    .cal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+    .cal { border: 1px solid var(--grey-200); border-radius: var(--radius-lg); overflow: hidden; }
+    .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .cal-week div { padding: 12px 0; text-align: center; font-size: 13.5px; font-weight: 700; color: var(--grey-600); background: var(--grey-50); border-bottom: 1px solid var(--grey-200); }
+    .cal-week div:first-child { color: var(--red); }
+    .cal-week div:last-child { color: var(--blue); }
+    .day {
+      min-height: 112px; padding: 8px 6px 8px; text-align: left; display: flex; flex-direction: column; gap: 4px;
+      border-right: 1px solid var(--grey-100); border-bottom: 1px solid var(--grey-100); background: #fff;
+      transition: background .15s var(--ease); position: relative; min-width: 0;
+    }
+    .day:nth-child(7n) { border-right: 0; }
+    .day.blank { background: var(--grey-50); cursor: default; }
+    .day:not(.blank):hover { background: var(--grey-50); }
+    .day-num { font-size: 17px; font-weight: 700; color: var(--grey-900); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; transition: all .2s var(--ease); }
+    .day.sun .day-num, .day.hol .day-num { color: var(--red); }
+    .day.sat .day-num { color: var(--blue); }
+    .day.sel { background: var(--blue-bg) !important; box-shadow: inset 0 0 0 2px var(--blue); }
+    .day.sel .day-num { background: var(--blue); color: #fff; }
+    .day.dim .pills, .day.dim .dots { opacity: 0.25; }
+    .day-hol { font-size: 11.5px; font-weight: 700; color: var(--red); line-height: 1.3; padding-left: 2px; }
+    .pills { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .pill {
+      display: block; font-size: 12px; font-weight: 700; line-height: 1.3; padding: 3px 6px; border-radius: 5px;
+      background: var(--cbg); color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+      border-left: 3px solid var(--dot);
+    }
+    .more { font-size: 12px; font-weight: 700; color: var(--grey-600); padding-left: 4px; }
+    .dots { display: none; gap: 3px; flex-wrap: wrap; justify-content: center; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+
+    .detail { border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 22px; position: sticky; top: calc(var(--nav-h) + 16px); }
+    .detail-date { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .detail-sub { font-size: 14px; color: var(--grey-600); font-weight: 600; margin-top: 2px; }
+    .ev-list { list-style: none; display: grid; gap: 10px; margin-top: 16px; }
+    .ev { display: grid; grid-template-columns: 4px 1fr; gap: 12px; padding: 12px 14px 12px 12px; border-radius: var(--radius-md); background: var(--grey-50); transition: opacity .2s; }
+    .ev::before { content: ""; border-radius: 4px; background: var(--dot); }
+    .ev.off { opacity: 0.4; }
+    .ev-time { font-size: 14px; font-weight: 800; color: var(--grey-900); font-variant-numeric: tabular-nums; }
+    .ev-time em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--grey-500); margin-left: 4px; }
+    .ev-title { font-size: 16px; font-weight: 700; color: var(--grey-900); margin: 2px 0; line-height: 1.45; }
+    .ev-desc { font-size: 14px; color: var(--grey-700); line-height: 1.5; }
+    .badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--cbg); color: var(--c); margin-left: 6px; vertical-align: 1px; }
+    .empty { font-size: 15px; color: var(--grey-600); padding: 20px 0 6px; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13.5px; color: var(--grey-600); font-weight: 600; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
+
+    .list { display: grid; gap: 10px; }
+    .lday { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 16px 18px; }
+    .lday-date { text-align: center; }
+    .lday-date b { display: block; font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    .lday-date span { font-size: 14px; font-weight: 700; color: var(--grey-600); }
+    .lday.sun .lday-date, .lday.hol .lday-date b, .lday.hol .lday-date span { color: var(--red); }
+    .lday.sun .lday-date span { color: var(--red); }
+    .lday.sat .lday-date, .lday.sat .lday-date span { color: var(--blue); }
+    .lday .ev-list { margin-top: 0; }
+
+    /* ───────── Curriculum ───────── */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .step {
+      text-align: left; padding: 18px; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-200); background: #fff;
+      transition: all .2s var(--ease); display: flex; flex-direction: column; gap: 6px;
+    }
+    .step:hover { border-color: var(--grey-300); }
+    .step .s-n { font-size: 14px; font-weight: 800; color: var(--grey-500); }
+    .step .s-t { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--grey-800, #333D4B); }
+    .step[aria-selected="true"] { border-color: var(--blue); background: var(--blue-bg); }
+    .step[aria-selected="true"] .s-n { color: var(--blue); }
+    .step[aria-selected="true"] .s-t { color: var(--grey-900); }
+    .progress { height: 6px; background: var(--grey-100); border-radius: 99px; margin: 18px 0; overflow: hidden; }
+    .progress i { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: 99px; transition: width .45s var(--ease); }
+    .step-panel { background: var(--grey-50); border-radius: var(--radius-lg); padding: 28px; }
+    .step-panel h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .step-panel p { color: var(--grey-700); margin-top: 8px; font-size: 16px; }
+    .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 18px; }
+    .out { background: #fff; border-radius: var(--radius-md); padding: 16px 18px; display: flex; gap: 12px; align-items: center; }
+    .out-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-bg); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .out b { font-size: 16px; font-weight: 700; }
+    .step-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .step-nav .btn { height: 44px; font-size: 15px; }
+    .step-nav .btn[disabled] { opacity: .35; pointer-events: none; }
+
+    .oneday { margin-top: 28px; border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 26px; }
+    .oneday h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .oneday .sub { font-size: 15px; color: var(--grey-700); margin-top: 4px; }
+    .timeline { display: grid; grid-template-columns: 3fr 1.5fr 3fr; gap: 8px; margin-top: 18px; }
+    .tl { border-radius: var(--radius-md); padding: 18px; }
+    .tl-time { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tl-title { font-size: 18px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .tl-desc { font-size: 14px; margin-top: 6px; line-height: 1.5; }
+    .tl.am { background: var(--blue-bg); color: var(--blue-dark); }
+    .tl.am .tl-desc { color: var(--grey-700); }
+    .tl.lunch { background: var(--grey-100); color: var(--grey-600); display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .tl.pm { background: #FFF1E3; color: #B54A00; }
+    .tl.pm .tl-desc { color: var(--grey-700); }
+
+    /* ───────── Weekly rhythm ───────── */
+    .rhythm { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .rday { background: var(--grey-50); border-radius: var(--radius-lg); padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .rday-h { font-size: 18px; font-weight: 800; text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--grey-200); }
+    .rday.sun .rday-h { color: var(--red); }
+    .rday.sat .rday-h { color: var(--blue); }
+    .rday-items { display: flex; flex-direction: column; gap: 6px; }
+    .ritem { border-radius: var(--radius-sm); padding: 9px 10px; background: var(--cbg); border-left: 3px solid var(--dot); }
+    .ritem b { display: block; font-size: 14px; font-weight: 800; color: var(--c); line-height: 1.35; }
+    .ritem span { display: block; font-size: 12.5px; font-weight: 600; color: var(--grey-700); margin-top: 2px; line-height: 1.4; }
+
+    .monthly { margin-top: 28px; display: grid; grid-template-columns: 1.1fr 1.9fr; gap: 16px; }
+    .m-hero { background: var(--blue); color: #fff; border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .m-hero .big { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+    .m-hero .big small { font-size: 22px; margin-left: 4px; }
+    .m-hero p { font-size: 16px; font-weight: 600; opacity: .95; }
+    .m-hero .next { background: rgba(255, 255, 255, 0.18); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; font-weight: 700; }
+    .m-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .m-item { background: var(--grey-50); border-radius: var(--radius-lg); padding: 20px; }
+    .m-item .k { font-size: 14px; font-weight: 700; color: var(--grey-600); }
+    .m-item .v { font-size: 17px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .m-item .d { font-size: 14px; color: var(--grey-700); margin-top: 4px; }
+
+    /* ───────── Footer ───────── */
+    footer { background: #fff; margin-top: 24px; padding: 40px 0 48px; border-top: 1px solid var(--grey-200); }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer img { height: 30px; width: auto; }
+    footer p { font-size: 14px; color: var(--grey-600); font-weight: 600; }
+
+    /* ───────── Responsive ───────── */
+    @media (max-width: 960px) {
+      .cal-layout { grid-template-columns: minmax(0, 1fr); }
+      .detail { position: static; }
+      .rhythm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .monthly { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-cta { display: inline-flex; }
+      .panel { padding: 28px 22px; border-radius: var(--radius-lg); }
+      .pgrid { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { font-size: 36px; }
+      .rec { grid-template-columns: minmax(0, 1fr); }
+      .rec-actions { flex-direction: row; min-width: 0; }
+      .rec-actions .btn { flex: 1; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      /* table → stacked rows */
+      table.cmp, .cmp tbody, .cmp tr, .cmp td { display: block; width: 100%; }
+      .cmp thead, .cmp colgroup { display: none; }
+      .cmp tbody tr { padding: 16px 18px; border-bottom: 1px solid var(--grey-200); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+      .cmp tbody tr:last-child { border-bottom: 0; }
+      .cmp td { padding: 0; border: 0; }
+      .cmp td.t-name { grid-column: 1; }
+      .cmp td.t-status { grid-column: 2; grid-row: 1; }
+      .cmp td.t-price, .cmp td.t-sch, .cmp td.t-pt { grid-column: 1 / -1; }
+      .cmp td.t-sch::before, .cmp td.t-pt::before { content: attr(data-k); display: inline-block; font-size: 13px; font-weight: 700; color: var(--grey-500); margin-right: 8px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav-logo img { height: 28px; }
+      .hero { padding: 36px 0 32px; }
+      .hero h1 { font-size: 29px; margin: 16px 0 10px; }
+      .hero-sub { font-size: 16px; }
+      .hero-stats span { font-size: 13px; padding: 7px 12px; }
+      .finder { padding: 20px 16px; border-radius: var(--radius-lg); margin-top: 28px; }
+      .finder h2 { font-size: 20px; }
+      .chip { font-size: 15px; padding: 11px 14px; }
+      .rec { padding: 20px 18px; }
+      .rec-name { font-size: 22px; }
+      .rec-row { grid-template-columns: 60px minmax(0, 1fr); font-size: 15px; }
+      .rec-actions { flex-direction: column; }
+      main { padding-top: 12px; }
+      .section { padding: 8px 0; }
+      .panel { padding: 24px 16px; }
+      .sec-title { font-size: 24px; }
+      .sec-head { margin-bottom: 20px; }
+      .seg { width: 100%; }
+      .seg button { flex: 1; padding: 0 8px; }
+      .pcard { padding: 20px 18px; }
+      .pcard h3 { font-size: 20px; }
+      .price { font-size: 24px; }
+      .facts li { grid-template-columns: 44px minmax(0, 1fr); font-size: 15px; gap: 10px; }
+      .pkg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-out dd { font-size: 16px; }
+      .calc-out div { padding: 10px; }
+
+      .cal-controls { flex-direction: column; align-items: stretch; }
+      .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 16px; padding: 2px 16px 4px; scrollbar-width: none; }
+      .filters::-webkit-scrollbar { display: none; }
+      .fpill { flex-shrink: 0; }
+      .cal-week div { padding: 10px 0; font-size: 12.5px; }
+      .day { min-height: 64px; padding: 6px 2px; align-items: center; gap: 4px; }
+      .day-num { font-size: 15px; width: 28px; height: 28px; }
+      .pills, .more, .day-hol { display: none; }
+      .dots { display: flex; }
+      .detail { padding: 18px 16px; }
+      .lday { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px; }
+      .lday-date b { font-size: 24px; }
+      .ev { padding: 12px; gap: 10px; }
+
+      .steps { gap: 8px; }
+      .step { padding: 14px; }
+      .step .s-t { font-size: 14.5px; }
+      .step-panel { padding: 20px 18px; }
+      .step-panel h3 { font-size: 20px; }
+      .oneday { padding: 20px 18px; }
+      .timeline { grid-template-columns: minmax(0, 1fr); }
+      .tl.lunch { padding: 10px; }
+
+      .rhythm { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .rday { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 12px; align-items: start; }
+      .rday-h { border-bottom: 0; padding: 6px 0 0; }
+      .rday-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+      .m-list { grid-template-columns: minmax(0, 1fr); }
+      .m-hero .big { font-size: 44px; }
+      footer { padding: 32px 0 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <nav class="top-nav">
-    <div class="nav-inner">
-      <div class="brand"><span class="brand-dot"></span>AI 빌더스 랩</div>
-      <div class="nav-links">
-        <a href="#pricing">가격표</a>
-        <a href="#curriculum">정규 커리큘럼</a>
-        <a href="#weekly">주간 시간표</a>
+
+  <!-- ───────── Nav ───────── -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="#top" aria-label="AI 빌더스 랩 홈">
+        <img src="./assets/ai-builders-lab-logo.png" alt="AI 빌더스 랩" width="90" height="30" />
+      </a>
+      <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#programs">프로그램 · 가격</a>
         <a href="#calendar">1·2월 달력</a>
-        <a href="#batch5">월간 공지·5기</a>
+        <a href="#curriculum">커리큘럼</a>
+        <a href="#rhythm">주간 리듬</a>
+      </nav>
+      <a class="nav-cta" href="#calendar">일정 보기</a>
+    </div>
+  </header>
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow"><img src="./assets/ai-builders-lab-symbol.png" alt="" width="20" height="20" />2027년 1·2월 프로그램 & 일정</span>
+      <h1>AI 빌더스 랩<br /><span class="accent">1·2월</span> 프로그램 & 일정 안내</h1>
+      <p class="hero-sub"><b>동탄 오피스</b> · 성인 소규모 실습 커뮤니티 · <b>매월 1일</b> 정기 공지</p>
+      <div class="hero-stats">
+        <span>정규 입문반 <b>4기 1/5 · 5기 2/16</b> 개강</span>
+        <span>원데이 <b>월 2회</b></span>
+        <span>무료 설치 체험 <b>월 2회</b></span>
+        <span>모든 시각 <b>KST</b></span>
+      </div>
+
+      <div class="finder" aria-labelledby="finder-title">
+        <div class="finder-head">
+          <h2 id="finder-title">나에게 맞는 과정 3초 찾기</h2>
+          <span class="finder-hint">지금 나의 목표를 하나 골라 보세요</span>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="목표 선택"></div>
+        <div class="rec" id="rec" aria-live="polite"></div>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="eyebrow-row">
-        <span class="eyebrow">2027년 1·2월 통합 운영안 · 동탄 오피스 (KST)</span>
-        <span class="eyebrow green">매월 1일 정기 공지 · 무료설치반 월 평일 1회 / 주말 1회</span>
-      </div>
-      <h1>AI 빌더스 랩 1·2월 커리큘럼, 가격표 &amp; 일정표</h1>
-      <p>설명보다 먼저 만들고 실행하며 배우는 성인 소규모 실습 커뮤니티입니다. 매월 1일 그달 일정을 공개하고, 무료 설치 체험반 → 모각코·원데이 → 4주 정규 입문반 → 인플루언서반(4명 이내)·1:1 코칭까지 겹치지 않는 주간 리듬으로 운영합니다.</p>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <div class="stat-label">월간 무료 설치 체험반</div>
-          <div class="stat-value">평일 1회 · 주말 1회</div>
-          <div class="stat-sub">매월 1일 당근모임 정기 공지</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">매주 목요일 모각코</div>
-          <div class="stat-value">5,000원 · 4시간</div>
-          <div class="stat-sub">오전 09~13시 / 오후 14~18시</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">4기 (1월) · 5기 (2월)</div>
-          <div class="stat-value">4주 정규 · 주 3개 반</div>
-          <div class="stat-sub">화 오전·저녁 / 토 오후</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">기본 도구 스택</div>
-          <div class="stat-value">Grok + Aside</div>
-          <div class="stat-sub">성인 전용 · 소규모 6~10명</div>
-        </div>
-      </div>
-    </section>
+  <main>
+    <!-- ───────── Section 1: Programs ───────── -->
+    <section class="section" id="programs">
+      <div class="wrap">
+        <div class="panel">
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker">프로그램 & 가격</p>
+              <h2 class="sec-title">한눈에 보는 7가지 프로그램</h2>
+              <p class="sec-desc">무료 체험부터 1:1 코칭까지, 목적에 맞게 골라 참여하세요.</p>
+            </div>
+            <div class="seg" role="group" aria-label="보기 방식">
+              <button type="button" data-pview="cards" aria-pressed="true">카드로 보기</button>
+              <button type="button" data-pview="table" aria-pressed="false">한눈에 비교표</button>
+            </div>
+          </div>
 
-    <!-- Section 1: Pricing Table -->
-    <section class="card" id="pricing">
-      <div class="section-head">
-        <div>
-          <h2>1. 1·2월 예상 가격표 (한눈에 보기)</h2>
-          <p>무료 설치반과 5천 원 모각코로 문턱을 낮추고, 원데이 · 정규 입문 · 인플루언서반(4명 이내) · 1:1 코칭까지 가격 계단이 겹치지 않게 정리했습니다.</p>
-        </div>
-        <span class="badge b-blue">성인 전용 · 동탄 오피스</span>
-      </div>
+          <div id="pv-cards" class="pgrid">
+            <article class="pcard" id="p-free">
+              <div class="pcard-top"><span class="pcard-num">01</span><span class="status st-ok">확정</span></div>
+              <h3>무료 설치 체험반</h3>
+              <div class="price-line"><span class="price">무료</span></div>
+              <ul class="facts">
+                <li><span class="k">일정</span><span class="v"><b>월 2회</b> · 평일 목 19:30 · 주말 일 15:30</span></li>
+                <li><span class="k">내용</span><span class="v">Aside + Grok 설치 입문 체험</span></li>
+                <li><span class="k">공지</span><span class="v">매월 1일 정기 공지</span></li>
+              </ul>
+            </article>
 
-      <div class="price-table-wrap">
-        <table class="pt">
-          <thead>
-            <tr>
-              <th>과정</th>
-              <th>구성 · 시간</th>
-              <th>정원</th>
-              <th>비용</th>
-              <th>비고</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="pt-name">무료 설치 체험반</td>
-              <td>2시간 (매달 평일 1회 · 주말 1회)</td>
-              <td>소규모</td>
-              <td class="pt-cost">무료 <span class="tag-confirmed">확정</span></td>
-              <td>매월 1일 공지 · Aside + Grok 설치 입문 체험</td>
-            </tr>
-            <tr>
-              <td class="pt-name">격주 온라인 미팅</td>
-              <td>격주 목 20:00~22:00 (2시간 · 온라인)</td>
-              <td>오픈 (지역 무관)</td>
-              <td class="pt-cost">무료 <span class="tag-confirmed">커뮤니티</span></td>
-              <td>1/7·1/21, 2/11·2/25 · 직장인·타 지역 모임원 소통·공유</td>
-            </tr>
-            <tr>
-              <td class="pt-name">모각코 (모여서 각자 코딩)</td>
-              <td>4~5시간 (목 오전 09~13 / 오후 14~18)</td>
-              <td>사무실 정원 내</td>
-              <td class="pt-cost">5,000원 <span class="tag-confirmed">확정</span></td>
-              <td>공간·음료 실비 · 각자 집중 작업 (강의 아님)</td>
-            </tr>
-            <tr class="highlight">
-              <td class="pt-name">하루 완성 원데이 (1~4강)</td>
-              <td>월 2회(평일 1 · 주말 1) · 09~12 / 13:30~16:30 (총 6h)</td>
-              <td>4~6명</td>
-              <td class="pt-cost">150,000원 <span class="tag-confirmed">확정</span></td>
-              <td>얼리버드 120,000원 할인 · 정규 1~4강 전체 1일 완주</td>
-            </tr>
-            <tr class="highlight">
-              <td class="pt-name">정규 입문반 (4주)</td>
-              <td>주 1회 2시간 × 4회 (화 오전·저녁 / 토 오후)</td>
-              <td>5명 내외</td>
-              <td class="pt-cost">120,000원 <span class="tag-confirmed">확정</span></td>
-              <td>회당 3만 원 꼴 · Grok 구독료 별도</td>
-            </tr>
-            <tr class="highlight">
-              <td class="pt-name">인플루언서반 (4주)</td>
-              <td>주 1회 2시간 × 4회 (일정·커리큘럼 검토 중)</td>
-              <td><strong>4명 이내</strong></td>
-              <td class="pt-cost">20~24만 원 <span class="tag-est">검토 중</span></td>
-              <td>수료생 우대 18만 원 · 블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 자동화</td>
-            </tr>
-            <tr class="highlight">
-              <td class="pt-name">1:1 맞춤 코칭</td>
-              <td>1회 1시간 (월·수 낮 예약제)</td>
-              <td>1명</td>
-              <td class="pt-cost">50,000원 <span class="tag-confirmed">확정</span></td>
-              <td><strong>회차권 할인:</strong> 3회권 13.5만(10%) · 5회권 21만(16%) · 10회권 40만(20%)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <article class="pcard" id="p-online">
+              <div class="pcard-top"><span class="pcard-num">02</span><span class="status st-com">커뮤니티</span></div>
+              <h3>격주 온라인 미팅</h3>
+              <div class="price-line"><span class="price">무료</span></div>
+              <ul class="facts">
+                <li><span class="k">일정</span><span class="v"><b>격주 목 20:00~22:00</b></span></li>
+                <li><span class="k">날짜</span><span class="v">1/7 · 1/21 · 2/11 · 2/25</span></li>
+                <li><span class="k">내용</span><span class="v">지역 무관 온라인 소통 · 활용 공유</span></li>
+              </ul>
+            </article>
 
-      <div class="callout teal-box">
-        <div>📌</div>
-        <div><strong>가격 계단과 정원 원칙:</strong> <strong>무료(0원) → 모각코(5천 원, 자율 작업) → 정규 입문(12만 원) · 하루 완성 원데이(15만 원 / 얼리버드 12만 원) → 인플루언서반(4명 이내 · 20~24만 원) → 1:1 코칭(1시간 5만 원 · 3/5/10회권 할인)</strong>으로 선을 분명히 나누어, 소수정예 밀착도와 수익 구조를 함께 지킵니다.</div>
-      </div>
-    </section>
+            <article class="pcard" id="p-mogakco">
+              <div class="pcard-top"><span class="pcard-num">03</span><span class="status st-ok">확정</span></div>
+              <h3>모각코 <small>모여서 각자 코딩</small></h3>
+              <div class="price-line"><span class="price">5,000</span><span class="price-unit">원</span></div>
+              <ul class="facts">
+                <li><span class="k">일정</span><span class="v"><b>매주 목</b> · 오전 09~13시 / 오후 14~18시</span></li>
+                <li><span class="k">비용</span><span class="v">공간 · 음료 실비</span></li>
+                <li><span class="k">방식</span><span class="v">각자 집중 작업 (강의 아님)</span></li>
+              </ul>
+            </article>
 
-    <!-- Section 2: 4주 커리큘럼 -->
-    <section class="card" id="curriculum">
-      <div class="section-head">
-        <div>
-          <h2>2. 정규 4주 커리큘럼 (4기 · 5기 공통 뼈대)</h2>
-          <p>매 회차 설명은 최소화하고 ‘오늘 바로 들고 가는 결과물 1개’를 완성합니다.</p>
-        </div>
-        <span class="badge b-blue">4기: 1/5~1/30 · 5기: 2/16~3/13</span>
-      </div>
+            <article class="pcard" id="p-oneday">
+              <div class="pcard-top"><span class="pcard-num">04</span><span class="status st-ok">확정</span></div>
+              <h3>하루 완성 원데이 <small>1~4강</small></h3>
+              <div class="price-line" id="od-price"></div>
+              <div class="seg sm" role="group" aria-label="원데이 가격 선택">
+                <button type="button" data-od="regular" aria-pressed="true">정가</button>
+                <button type="button" data-od="early" aria-pressed="false">얼리버드</button>
+              </div>
+              <ul class="facts">
+                <li><span class="k">시간</span><span class="v"><b>총 6시간</b> · 오전 09:00~12:00 / 오후 13:30~16:30</span></li>
+                <li><span class="k">정원</span><span class="v">4~6명</span></li>
+                <li><span class="k">일정</span><span class="v">월 평일 1회 <b>(1/20, 2/17)</b> + 주말 1회 <b>(1/24, 2/21)</b></span></li>
+              </ul>
+            </article>
 
-      <div class="week-grid">
-        <div class="week-card">
-          <div class="week-num">1차시 · 4기 1/5·9 / 5기 2/16·20</div>
-          <div class="week-title">일정·할 일 비서 + 블로그·SNS 자동화</div>
-          <ul class="week-list">
-            <li>구글 캘린더·지메일 연결해 매일 아침 브리핑 받기</li>
-            <li>블로그 초안과 SNS 글 자동 작성 흐름 만들기</li>
-          </ul>
-        </div>
-        <div class="week-card">
-          <div class="week-num">2차시 · 4기 1/12·16 / 5기 2/23·27</div>
-          <div class="week-title">나만의 지식창고 + 내 홈페이지</div>
-          <ul class="week-list">
-            <li>흩어진 자료를 출처 달린 나만의 위키 노트로 정리</li>
-            <li>내 소개·서비스 홈페이지를 만들고 바로 공개 배포</li>
-          </ul>
-        </div>
-        <div class="week-card">
-          <div class="week-num">3차시 · 4기 1/19·23 / 5기 3/2·6</div>
-          <div class="week-title">캐릭터 시트 + 쇼츠 + 롱폼</div>
-          <ul class="week-list">
-            <li>앞·옆·뒤 모습과 표정이 담긴 캐릭터 시트 1장 제작</li>
-            <li>같은 캐릭터로 30초 세로 쇼츠 · 1~3분 가로 롱폼 완성</li>
-          </ul>
-        </div>
-        <div class="week-card">
-          <div class="week-num">4차시 · 4기 1/26·30 / 5기 3/9·13</div>
-          <div class="week-title">나만의 대시보드 &amp; 최종 발표</div>
-          <ul class="week-list">
-            <li>내 숫자를 한 화면에 모은 대시보드와 검산표 제작</li>
-            <li>4주 결과물을 하루 루틴으로 묶어 공유회 발표</li>
-          </ul>
-        </div>
-      </div>
+            <article class="pcard" id="p-regular">
+              <div class="pcard-top"><span class="pcard-num">05</span><span class="status st-ok">확정</span></div>
+              <h3>4주 정규 입문반</h3>
+              <div class="price-line"><span class="price">120,000</span><span class="price-unit">원</span><span class="tag">회당 3만 원 꼴</span></div>
+              <ul class="facts">
+                <li><span class="k">구성</span><span class="v"><b>주 1회 2시간 × 4회</b></span></li>
+                <li><span class="k">반</span><span class="v">화 오전 10:00 · 화 저녁 19:30 · 토 오후 15:30</span></li>
+                <li><span class="k">개강</span><span class="v">4기 1/5(화) · 1/9(토) · 5기 2/16(화) · 2/20(토)</span></li>
+                <li><span class="k">정원</span><span class="v">5명 내외</span></li>
+              </ul>
+              <p class="note">※ Grok 구독료 별도</p>
+            </article>
 
-      <div class="track-grid">
-        <div class="track-card">
-          <span class="badge b-blue">입문반 (정규 메인)</span>
-          <h3>내 손 안의 AI 비서 만들기</h3>
-          <p>비전공 초보자 눈높이로 일정·메일·문서·홈페이지·영상 기초를 4주 안에 한 번씩 직접 만들어 봅니다.</p>
-        </div>
-        <div class="track-card">
-          <span class="badge b-purple">1:1 맞춤 코칭 (예약제)</span>
-          <h3>업무 시간 줄이는 실전 자동화</h3>
-          <p>자영업자·1인 기업 대상. 반복 응대, 블로그·홍보, 숫자 대시보드 등 실무 회수 중심 과정.</p>
-        </div>
-        <div class="track-card">
-          <span class="badge b-pink">인플루언서반 (정원 4명 이내)</span>
-          <h3>캐릭터·블로그·쇼츠·롱폼 파이프라인</h3>
-          <p>나만의 캐릭터 시트와 글·영상 제작 루틴을 묶어 꾸준히 발행할 수 있는 콘텐츠 자동화 과정.</p>
+            <article class="pcard" id="p-coaching">
+              <div class="pcard-top"><span class="pcard-num">06</span><span class="status st-ok">확정</span></div>
+              <h3>1:1 맞춤 코칭</h3>
+              <div class="price-line"><span class="price">50,000</span><span class="price-unit">원 / 1시간</span></div>
+              <ul class="facts">
+                <li><span class="k">일정</span><span class="v"><b>월 · 수 낮</b> 예약제</span></li>
+                <li><span class="k">정원</span><span class="v">1명</span></li>
+              </ul>
+              <div class="calc">
+                <p class="calc-title">회권 계산기 — 눌러서 비교해 보세요</p>
+                <div class="pkg" id="pkg" role="group" aria-label="코칭 회권 선택"></div>
+                <dl class="calc-out" id="pkg-out" aria-live="polite"></dl>
+              </div>
+            </article>
+
+            <article class="pcard wide" id="p-influencer">
+              <div class="pcard-top"><span class="pcard-num">07</span><span class="status st-rev">검토 중</span></div>
+              <h3>인플루언서반 <small>4주</small></h3>
+              <div class="price-line"><span class="price">20~24</span><span class="price-unit">만 원</span><span class="tag">수료생 우대 18만 원</span></div>
+              <ul class="facts">
+                <li><span class="k">정원</span><span class="v"><b>4명 이내</b></span></li>
+                <li><span class="k">내용</span><span class="v">블로그 · 인스타 · 유튜브 · 쇼츠 · 틱톡 · 샤오홍슈 AI 자동화</span></li>
+                <li><span class="k">개강</span><span class="v">개강 일정 추후 확정</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <div id="pv-table" hidden>
+            <div class="tbl-wrap">
+              <table class="cmp">
+                <colgroup><col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" /><col class="c5" /></colgroup>
+                <thead><tr><th scope="col">과정</th><th scope="col">가격</th><th scope="col">상태</th><th scope="col">일정 · 시간</th><th scope="col">포인트</th></tr></thead>
+                <tbody>
+                  <tr data-go="p-free"><td class="t-name">무료 설치 체험반</td><td class="t-price">무료</td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">월 2회 (평일 목 19:30 · 주말 일 15:30)</td><td class="t-pt" data-k="포인트">매월 1일 공지 · Aside + Grok 설치 입문 체험</td></tr>
+                  <tr data-go="p-online"><td class="t-name">격주 온라인 미팅</td><td class="t-price">무료</td><td class="t-status"><span class="status st-com">커뮤니티</span></td><td class="t-sch" data-k="일정">격주 목 20:00~22:00 (1/7·1/21, 2/11·2/25)</td><td class="t-pt" data-k="포인트">지역 무관 온라인 소통 · 활용 공유</td></tr>
+                  <tr data-go="p-mogakco"><td class="t-name">모각코</td><td class="t-price">5,000원</td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">매주 목 오전 09~13시 / 오후 14~18시</td><td class="t-pt" data-k="포인트">공간·음료 실비 · 각자 집중 작업 (강의 아님)</td></tr>
+                  <tr data-go="p-oneday"><td class="t-name">하루 완성 원데이 (1~4강)</td><td class="t-price">150,000원<small>얼리버드 120,000원</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">총 6시간 (09:00~12:00 / 13:30~16:30) · 평일 1/20, 2/17 · 주말 1/24, 2/21</td><td class="t-pt" data-k="포인트">정원 4~6명 · 얼리버드 3만 원 할인</td></tr>
+                  <tr data-go="p-regular"><td class="t-name">4주 정규 입문반</td><td class="t-price">120,000원<small>회당 3만 원 꼴</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">주 1회 2시간 × 4회 (화 10:00 · 화 19:30 · 토 15:30)</td><td class="t-pt" data-k="포인트">정원 5명 내외 · Grok 구독료 별도</td></tr>
+                  <tr data-go="p-coaching"><td class="t-name">1:1 맞춤 코칭</td><td class="t-price">50,000원<small>1시간</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">월 · 수 낮 예약제 · 1명</td><td class="t-pt" data-k="포인트">3회 10%↓ · 5회 16%↓ · 10회 20%↓</td></tr>
+                  <tr data-go="p-influencer"><td class="t-name">인플루언서반 (4주)</td><td class="t-price">20~24만 원<small>수료생 우대 18만 원</small></td><td class="t-status"><span class="status st-rev">검토 중</span></td><td class="t-sch" data-k="일정">개강 일정 추후 확정 · 정원 4명 이내</td><td class="t-pt" data-k="포인트">블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 AI 자동화</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin-top:12px">행을 누르면 해당 과정 카드로 이동합니다.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Weekly Timetable -->
-    <section class="card" id="weekly">
-      <div class="section-head">
-        <div>
-          <h2>3. 주간 고정 타임테이블 (1·2월 공통 · 겹침 제로)</h2>
-          <p>요일마다 역할을 딱 나누어 체력과 운영 효율을 모두 지키는 고정 시간표입니다.</p>
-        </div>
-        <span class="badge b-gray">모든 시각 KST 기준</span>
-      </div>
+    <!-- ───────── Section 2: Calendar ───────── -->
+    <section class="section" id="calendar">
+      <div class="wrap">
+        <div class="panel">
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker">인터랙티브 달력</p>
+              <h2 class="sec-title">1·2월 전체 일정</h2>
+              <p class="sec-desc">날짜를 누르면 그날의 모든 일정을 KST 시각과 함께 보여 드려요.</p>
+            </div>
+          </div>
 
-      <div class="table-wrap">
-        <table class="tt">
-          <thead>
-            <tr>
-              <th>요일</th>
-              <th>오전 (09:00~13:00)</th>
-              <th>오후 (14:00~18:00)</th>
-              <th>저녁 (19:00~21:30)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="day-col">월</td>
-              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">10:00~12:00 예약제</span></td>
-              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">14:00~16:00 예약제</span></td>
-              <td><span class="slot-chip b-gray">기존 일정</span><span class="slot-meta">1/4 쇼츠 4차시 · 미정 시스템 강의</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">화</td>
-              <td><span class="slot-chip b-blue">정규 화 오전반</span><span class="slot-meta">10:00~12:00 (4기 1월 / 5기 2월)</span></td>
-              <td><span class="slot-chip b-gray">휴식 · 수업 준비</span><span class="slot-meta">1:1 배정 제외</span></td>
-              <td><span class="slot-chip b-blue">정규 화 저녁반</span><span class="slot-meta">19:30~21:30</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">수</td>
-              <td><span class="slot-chip b-orange">평일 원데이(월1)</span> <span class="slot-chip b-purple">1:1</span><span class="slot-meta">원데이 09~16:30(1/20, 2/17) / 그 외 1:1 예약제</span></td>
-              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">14:00~16:00 예약제 (주 2~3건 상한)</span></td>
-              <td><span class="slot-chip b-gray">기존 일정</span><span class="slot-meta">1/6 3기 종강 · 미정 시스템 강의</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">목</td>
-              <td><span class="slot-chip b-teal">모각코 오전반</span><span class="slot-meta">09:00~13:00 (4시간 · 5,000원)</span></td>
-              <td><span class="slot-chip b-teal">모각코 오후반</span><span class="slot-meta">14:00~18:00 (4시간 · 5,000원)</span></td>
-              <td><span class="slot-chip b-indigo">격주 온라인 미팅</span> <span class="slot-chip b-green">무료설치(월1)</span><span class="slot-meta">온라인 20:00(1/7·21, 2/11·25) / 설치 19:30(1/14, 2/4)</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">금</td>
-              <td><span class="slot-chip b-gray">법인 · 기획 업무</span><span class="slot-meta">필요 시 1:1 예비</span></td>
-              <td><span class="slot-chip b-gray">당근 모임 2건 (고정)</span><span class="slot-meta">14:00 사업가 모임 · 17:00 @ 모임</span></td>
-              <td><span class="slot-chip b-gray">휴식 / 네트워킹</span><span class="slot-meta">1/29(금) 3·4기 치킨데이 후보</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">토</td>
-              <td><span class="slot-chip b-gray">휴식 / 수업 준비</span><span class="slot-meta">오후 정규 주말반 준비</span></td>
-              <td><span class="slot-chip b-blue">정규 주말반</span><span class="slot-meta">15:30~17:30 (4기 1월 / 5기 2월)</span></td>
-              <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">추가 일정 없음</span></td>
-            </tr>
-            <tr>
-              <td class="day-col">일</td>
-              <td><span class="slot-chip b-gray">등산 모임</span><span class="slot-meta">08:00~10:00 (고정)</span></td>
-              <td><span class="slot-chip b-orange">하루 완성 원데이</span> <span class="slot-chip b-green">무료설치(월1)</span><span class="slot-meta">주말 원데이 09~16:30(1/24, 2/21) / 무료설치 15:30(1/3, 2/14)</span></td>
-              <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">주간 정리</span></td>
-            </tr>
-          </tbody>
-        </table>
+          <div class="cal-controls">
+            <div class="seg" role="group" aria-label="월 선택">
+              <button type="button" data-month="0" aria-pressed="true">2027년 1월 (4기)</button>
+              <button type="button" data-month="1" aria-pressed="false">2027년 2월 (5기)</button>
+            </div>
+            <div class="seg" role="group" aria-label="보기 방식">
+              <button type="button" data-cview="cal" aria-pressed="true">달력 보기</button>
+              <button type="button" data-cview="list" aria-pressed="false">리스트 보기</button>
+            </div>
+          </div>
+
+          <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+
+          <div id="cv-cal" class="cal-layout">
+            <div>
+              <div class="cal" aria-label="월간 달력">
+                <div class="cal-week" aria-hidden="true">
+                  <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+                </div>
+                <div class="cal-grid" id="cal-grid"></div>
+              </div>
+              <div class="legend" id="legend"></div>
+            </div>
+            <aside class="detail" id="detail" aria-live="polite"></aside>
+          </div>
+
+          <div id="cv-list" class="list" hidden></div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 4: Jan & Feb 2027 Calendar -->
-    <section class="card" id="calendar">
-      <div class="section-head">
-        <div>
-          <h2>4. 2027년 1월 · 2월 달력 일정표</h2>
-          <p>월 탭과 과정 필터를 눌러 1월(4기)과 2월(설 연휴·5기 개강) 일정을 한눈에 확인하세요.</p>
-        </div>
-      </div>
+    <!-- ───────── Section 3: Curriculum ───────── -->
+    <section class="section" id="curriculum">
+      <div class="wrap">
+        <div class="panel">
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker">커리큘럼</p>
+              <h2 class="sec-title">4주 정규 입문반, 이렇게 진행돼요</h2>
+              <p class="sec-desc">매주 하나씩, 4주 뒤엔 나만의 AI 도구 세트가 완성됩니다.</p>
+            </div>
+          </div>
 
-      <div class="cal-controls">
-        <div class="month-tabs" id="monthTabs">
-          <button class="month-tab active" data-month="jan">2027년 1월 (4기)</button>
-          <button class="month-tab" data-month="feb">2027년 2월 (5기)</button>
-        </div>
-        <div class="filters" id="calFilters">
-          <button class="filter-btn active" data-filter="all">전체</button>
-          <button class="filter-btn" data-filter="regular">4·5기 정규</button>
-          <button class="filter-btn" data-filter="influencer">인플루언서반</button>
-          <button class="filter-btn" data-filter="free">무료 설치반</button>
-          <button class="filter-btn" data-filter="mogakko">모각코</button>
-          <button class="filter-btn" data-filter="online">온라인 미팅</button>
-          <button class="filter-btn" data-filter="oneday">원데이</button>
-          <button class="filter-btn" data-filter="coaching">1:1 코칭</button>
-          <button class="filter-btn" data-filter="existing">기존 일정</button>
-        </div>
-      </div>
+          <div class="steps" id="steps" role="tablist" aria-label="차시 선택"></div>
+          <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+          <div class="step-panel" id="step-panel" role="tabpanel"></div>
 
-      <div class="cal-grid-wrap">
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-
-      <div class="callout warn-box" id="monthNote">
-        <div>⚠️</div>
-        <div><strong>1월 운영 포인트:</strong> 4기 정규반(화 오전·저녁 / 토 오후), 매주 목 모각코, 격주 목 온라인 미팅(1/7·1/21), 무료 설치반 2회(1/3·1/14)가 겹침 없이 배치됐습니다. 하루 완성 원데이도 월 2회(평일 1/20 · 주말 1/24)로 배치 완료됐습니다.</div>
+          <div class="oneday">
+            <h3>하루 완성 원데이는 1~4강을 하루에</h3>
+            <p class="sub">4주 과정의 1~4강을 오전 · 오후 두 블록, 총 6시간에 압축해 진행해요.</p>
+            <div class="timeline">
+              <div class="tl am">
+                <div class="tl-time">09:00 ~ 12:00</div>
+                <div class="tl-title">오전 · 1~2강</div>
+                <div class="tl-desc">일정·할 일 비서 + 블로그·SNS 자동화 → 지식창고(LLM Wiki) + 홈페이지 배포</div>
+              </div>
+              <div class="tl lunch">
+                <div class="tl-time">12:00 ~ 13:30</div>
+                <div class="tl-desc">점심 휴식</div>
+              </div>
+              <div class="tl pm">
+                <div class="tl-time">13:30 ~ 16:30</div>
+                <div class="tl-title">오후 · 3~4강</div>
+                <div class="tl-desc">캐릭터 시트 + 쇼츠·롱폼 영상 → 나만의 대시보드 + 하루 루틴 발표</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 5: Monthly Notice & Batch 5 -->
-    <section class="card" id="batch5">
-      <div class="section-head">
-        <div>
-          <h2>5. 매월 1일 정기 공지 &amp; 5기 개강 흐름</h2>
-          <p>매월 1일 당근모임에 그달 무료설치반(평일 1·주말 1)과 모각코·원데이·정규반 일정을 한 번에 공개합니다.</p>
-        </div>
-        <span class="badge b-green">월 1회 정기 공지 체계</span>
-      </div>
+    <!-- ───────── Section 4: Weekly rhythm ───────── -->
+    <section class="section" id="rhythm">
+      <div class="wrap">
+        <div class="panel">
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker">운영 리듬</p>
+              <h2 class="sec-title">요일마다 고정된 주간 리듬</h2>
+              <p class="sec-desc">요일만 기억하면 언제 오면 되는지 바로 알 수 있어요.</p>
+            </div>
+          </div>
 
-      <div class="roadmap">
-        <div class="rm-card">
-          <div class="rm-date">매월 1일 오전 09:00 (KST)</div>
-          <div class="rm-title">당근모임 정기 일정 공지</div>
-          <div class="rm-desc">그달 무료설치반(평일 1회 · 주말 1회), 목요일 모각코(5천 원), 토요일 원데이, 정규 기수 모집을 코드 블록 공지로 일괄 발행.</div>
-        </div>
-        <div class="rm-card">
-          <div class="rm-date">2/7(일) ~ 2/9(화)</div>
-          <div class="rm-title">설날 연휴 휴식 &amp; 5기 모집 마감</div>
-          <div class="rm-desc">4기 종강(1/30) 후 설 연휴를 쉬며 4기 피드백을 교안에 반영하고, 2/4(목)·2/14(일) 무료설치반 참석자를 5기로 전환합니다.</div>
-        </div>
-        <div class="rm-card">
-          <div class="rm-date">2/16(화) · 2/20(토) 개강</div>
-          <div class="rm-title">5기 정규 4주 연속 완주</div>
-          <div class="rm-desc">설 연휴 직후 개강해 휴강 없이 3월 중순까지 4주 완주(화: 2/16·23·3/2·9 / 토: 2/20·27·3/6·13). 인플루언서반 2기 개설 여부도 이 시점에 함께 결정.</div>
+          <div class="rhythm" id="rhythm-strip"></div>
+
+          <div class="monthly">
+            <div class="m-hero">
+              <div>
+                <div class="big">1<small>일</small></div>
+                <p style="margin-top:12px">매월 1일, 그 달의 일정을 정기 공지합니다.</p>
+              </div>
+              <div class="next">다음 공지 · 2027년 2월 1일 (월)</div>
+            </div>
+            <div class="m-list">
+              <div class="m-item"><div class="k">무료 설치 체험반</div><div class="v">월 2회 · 평일 1 + 주말 1</div><div class="d">1월 1/3(일) · 1/14(목) · 2월 2/4(목) · 2/14(일)</div></div>
+              <div class="m-item"><div class="k">하루 완성 원데이</div><div class="v">월 2회 · 평일 1 + 주말 1</div><div class="d">1월 1/20(수) · 1/24(일) · 2월 2/17(수) · 2/21(일)</div></div>
+              <div class="m-item"><div class="k">격주 온라인 미팅</div><div class="v">격주 목 20:00</div><div class="d">1/7 · 1/21 · 2/11 · 2/25</div></div>
+              <div class="m-item"><div class="k">4주 정규 입문반</div><div class="v">매 기수 개강 안내</div><div class="d">4기 1/5 · 1/9 개강 · 5기 2/16 · 2/20 개강</div></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    AI 빌더스 랩 · 2027년 1·2월 통합 운영안 (2026.12.21 KST 기준 · #빌더스 TF 취합본)
+    <div class="wrap">
+      <img src="./assets/ai-builders-lab-logo.png" alt="AI 빌더스 랩" width="90" height="30" />
+      <p>AI 빌더스 랩 · 동탄 오피스 · 모든 시각 KST 기준</p>
+    </div>
   </footer>
 
   <script>
-    const dows = ['일', '월', '화', '수', '목', '금', '토'];
+  (() => {
+    'use strict';
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const won = (n) => n.toLocaleString('ko-KR') + '원';
+    const press = (btns, active) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
 
-    const months = {
-      jan: {
-        startOffset: 5, // 2027-01-01 = Fri
-        days: 31,
-        holidays: { 1: '신정' },
-        note: '<div>⚠️</div><div><strong>1월 운영 포인트:</strong> 4기 정규반(화 오전·저녁 / 토 오후), 매주 목 모각코, 격주 목 온라인 미팅(1/7·1/21), 무료 설치반 2회(1/3·1/14)가 겹침 없이 배치됐습니다. 하루 완성 원데이도 월 2회(평일 1/20 · 주말 1/24)로 배치 완료됐습니다.</div>',
-        noteClass: 'teal-box',
-        events: {
-          1: [{ type: 'existing', time: '종일', label: '신정 · 상해 귀국 · 1월 공지' }],
-          3: [
-            { type: 'existing', time: '08:00', label: '등산 모임' },
-            { type: 'free', time: '15:30', label: '[1월 주말] 무료 설치반 (확정)' }
-          ],
-          4: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '20:00', label: '쇼핑 쇼츠 1기 4차시' }
-          ],
-          5: [
-            { type: 'regular', time: '10:00', label: '4기 화 오전 1차시' },
-            { type: 'regular', time: '19:30', label: '4기 화 저녁 1차시' },
-          ],
-          6: [{ type: 'existing', time: '10:00 / 19:00', label: '3기 수 오전·저녁 종강' }],
-          7: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          8: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          9: [
-            { type: 'existing', time: '10:00', label: '3기 토 오전 종강' },
-            { type: 'regular', time: '15:30', label: '4기 주말반 1차시' }
-          ],
-          10: [
-            { type: 'existing', time: '08:00', label: '등산 모임' },
-          ],
-          11: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-          ],
-          12: [
-            { type: 'regular', time: '10:00', label: '4기 화 오전 2차시' },
-            { type: 'regular', time: '19:30', label: '4기 화 저녁 2차시' }
-          ],
-          13: [
-            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' }
-          ],
-          14: [
-            { type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' },
-            { type: 'free', time: '19:30', label: '[1월 평일] 무료 설치반' }
-          ],
-          15: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          16: [
-            { type: 'oneday', time: '10:00', label: '대표 원데이 #1' },
-            { type: 'regular', time: '15:30', label: '4기 주말반 2차시' }
-          ],
-          17: [{ type: 'existing', time: '08:00', label: '등산 모임' }],
-          18: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          19: [
-            { type: 'regular', time: '10:00', label: '4기 화 오전 3차시' },
-            { type: 'regular', time: '19:30', label: '4기 화 저녁 3차시' }
-          ],
-          20: [
-            { type: 'oneday', time: '09~12 / 13:30~16:30', label: '하루 완성 원데이 (평일)' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          21: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          22: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          23: [
-            { type: 'oneday', time: '10:00', label: '대표 원데이 #2' },
-            { type: 'regular', time: '15:30', label: '4기 주말반 3차시' }
-          ],
-          24: [
-            { type: 'existing', time: '08:00', label: '등산 모임' },
-            { type: 'oneday', time: '09~12 / 13:30~16:30', label: '하루 완성 원데이 (주말)' }
-          ],
-          25: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          26: [
-            { type: 'regular', time: '10:00', label: '4기 화 오전 4차시(종강)' },
-            { type: 'regular', time: '19:30', label: '4기 화 저녁 4차시(종강)' }
-          ],
-          27: [
-            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          28: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          29: [
-            { type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' },
-            { type: 'existing', time: '저녁(후보)', label: '3·4기 치킨데이/공유회' }
-          ],
-          30: [
-            { type: 'oneday', time: '10:00', label: '대표 원데이 #3' },
-            { type: 'regular', time: '15:30', label: '4기 주말반 4차시(종강)' }
-          ],
-          31: [{ type: 'existing', time: '08:00', label: '등산 모임' }]
-        }
-      },
-      feb: {
-        startOffset: 1, // 2027-02-01 = Mon
-        days: 28,
-        holidays: { 7: '설날', 8: '설 연휴', 9: '대체공휴일' },
-        note: '<div>💡</div><div><strong>2월 운영 포인트:</strong> 2/1(월) 정기 공지 후 <strong>2/4(목) 평일 무료 설치반 · 2/14(일) 주말 무료 설치반</strong>으로 5기 신청을 마감하고, 설 연휴(2/7~9) 직후인 <strong>2/16(화) · 2/20(토)</strong>에 5기를 개강합니다.</div>',
-        noteClass: 'info-box',
-        events: {
-          1: [
-            { type: 'existing', time: '09:00', label: '2월 정기 일정 공지' },
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          3: [
-            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          4: [
-            { type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' },
-            { type: 'free', time: '19:30', label: '[2월 평일] 무료 설치반' }
-          ],
-          5: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          7: [{ type: 'existing', time: '종일', label: '설날 연휴 휴식' }],
-          8: [{ type: 'existing', time: '종일', label: '설날 연휴 휴식' }],
-          9: [{ type: 'existing', time: '종일', label: '설날 대체공휴일' }],
-          10: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          11: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          12: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          14: [
-            { type: 'existing', time: '08:00', label: '등산 모임' },
-            { type: 'free', time: '15:30', label: '[2월 주말] 5기 사전 무료 설치반' }
-          ],
-          15: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          16: [
-            { type: 'regular', time: '10:00', label: '5기 화 오전 1차시' },
-            { type: 'regular', time: '19:30', label: '5기 화 저녁 1차시' }
-          ],
-          17: [
-            { type: 'oneday', time: '09~12 / 13:30~16:30', label: '하루 완성 원데이 (평일)' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          18: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          19: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          20: [
-            { type: 'oneday', time: '10:00', label: '대표 원데이 (2월 #1)' },
-            { type: 'regular', time: '15:30', label: '5기 주말반 1차시' }
-          ],
-          21: [
-            { type: 'existing', time: '08:00', label: '등산 모임' },
-            { type: 'oneday', time: '09~12 / 13:30~16:30', label: '하루 완성 원데이 (주말)' }
-          ],
-          22: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          23: [
-            { type: 'regular', time: '10:00', label: '5기 화 오전 2차시' },
-            { type: 'regular', time: '19:30', label: '5기 화 저녁 2차시' }
-          ],
-          24: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
-            { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
-          ],
-          25: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
-          26: [{ type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }],
-          27: [
-            { type: 'oneday', time: '10:00', label: '대표 원데이 (2월 #2)' },
-            { type: 'regular', time: '15:30', label: '5기 주말반 2차시' }
-          ],
-          28: [{ type: 'existing', time: '08:00', label: '등산 모임' }]
-        }
-      }
+    /* ───────── Data ───────── */
+    const CATS = {
+      regular:  '정규반',
+      oneday:   '원데이',
+      free:     '무료설치',
+      online:   '온라인 미팅',
+      mogakco:  '모각코',
+      coaching: '1:1 코칭',
+      etc:      '기타 일정'
     };
 
-    let currentMonth = 'jan';
-    let currentFilter = 'all';
+    // E(category, time, title, shortLabel, description)
+    const E = (cat, time, title, short, desc = '') => ({ cat, time, title, short: short || title, desc });
+    const MOGA = () => [
+      E('mogakco', '09:00~13:00', '모각코 (오전)', '모각코 오전', '공간·음료 실비 5,000원 · 각자 집중 작업 (강의 아님)'),
+      E('mogakco', '14:00~18:00', '모각코 (오후)', '모각코 오후', '공간·음료 실비 5,000원 · 각자 집중 작업 (강의 아님)')
+    ];
+    const HIKE = () => E('etc', '08:00', '등산 모임', '등산 모임');
+    const COACH = (label = '1:1 코칭 슬롯') => E('coaching', '10:00~16:00', label, '1:1 코칭', '월·수 낮 예약제 · 1명 · 50,000원/1시간');
+    const SYS = () => E('etc', '19:00', '[미정] 시스템 강의', '시스템 강의', '일정 미정 · 추후 확정');
+    const FREE = (kind, time) => E('free', time, `무료 설치 체험반 (${kind})`, '무료 설치', 'Aside + Grok 설치 입문 체험 · 무료');
+    const ONLINE = (n) => E('online', '20:00~22:00', `격주 온라인 미팅 #${n}`, `온라인 미팅 #${n}`, '지역 무관 온라인 소통 · 활용 공유 · 무료');
+    const ONEDAY = (kind, extra = '') => [
+      E('oneday', '09:00~12:00', `하루 완성 원데이 (${kind}) · 오전`, '원데이 오전', `1~2강 · 150,000원 (얼리버드 120,000원)${extra}`),
+      E('oneday', '13:30~16:30', `하루 완성 원데이 (${kind}) · 오후`, '원데이 오후', `3~4강 · 총 6시간 · 정원 4~6명${extra}`)
+    ];
+    const TUE = (gen, n, note = '') => [
+      E('regular', '10:00~12:00', `${gen}기 화 오전 ${n}차시${note}`, `${gen}기 화오전 ${n}`, '4주 정규 입문반 · 주 1회 2시간'),
+      E('regular', '19:30~21:30', `${gen}기 화 저녁 ${n}차시${note}`, `${gen}기 화저녁 ${n}`, '4주 정규 입문반 · 주 1회 2시간')
+    ];
+    const SAT = (gen, n, note = '') => E('regular', '15:30~17:30', `${gen}기 주말반 ${n}차시${note}`, `${gen}기 주말 ${n}`, '4주 정규 입문반 · 토 오후');
 
-    function renderCalendar() {
-      const m = months[currentMonth];
-      const grid = document.getElementById('calGrid');
-      grid.innerHTML = '';
-
-      dows.forEach((d, idx) => {
-        const el = document.createElement('div');
-        el.className = 'cal-dow' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '');
-        el.textContent = d;
-        grid.appendChild(el);
-      });
-
-      for (let i = 0; i < m.startOffset; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-cell empty';
-        grid.appendChild(empty);
+    const MONTHS = [
+      {
+        y: 2027, m: 0, label: '2027년 1월', gen: '4기',
+        holidays: { 1: '새해 첫날' },
+        events: {
+          1:  [E('etc', '종일', '새해 첫날', '새해 첫날'), E('etc', '14:00', '상해 여행 귀국', '상해 귀국', '김포 도착')],
+          3:  [HIKE(), FREE('주말', '15:30~17:30')],
+          4:  [E('etc', '20:00~22:00', '[쇼핑쇼츠] 1기 4차시', '쇼핑쇼츠 1기', '지니쌤')],
+          5:  TUE(4, 1, ' (개강)'),
+          6:  [E('regular', '10:00', '3기 4차시 종강 (오전)', '3기 종강', '3기 마지막 수업'), E('regular', '19:00', '3기 4차시 종강 (저녁)', '3기 종강', '3기 마지막 수업')],
+          7:  [...MOGA(), ONLINE(1)],
+          9:  [E('regular', '10:00', '3기 주말 종강', '3기 주말 종강', '3기 주말반 마지막 수업'), SAT(4, 1, ' (개강)')],
+          10: [HIKE()],
+          11: [COACH('1:1 코칭 예약 슬롯')],
+          12: TUE(4, 2),
+          13: [COACH('1:1 코칭 예약 슬롯')],
+          14: [...MOGA(), FREE('평일', '19:30~21:30')],
+          16: [SAT(4, 2)],
+          17: [HIKE()],
+          18: [COACH(), SYS()],
+          19: TUE(4, 3),
+          20: [...ONEDAY('평일'), SYS()],
+          21: [...MOGA(), ONLINE(2)],
+          23: [SAT(4, 3)],
+          24: ONEDAY('주말', ' · 등산 휴무'),
+          25: [COACH(), SYS()],
+          26: TUE(4, 4, ' (종강)'),
+          27: [COACH(), SYS()],
+          28: MOGA(),
+          29: [E('etc', '미정', '3·4기 치킨데이 (후보)', '치킨데이 후보', '후보일 · 추후 확정')],
+          30: [SAT(4, 4, ' (종강)')],
+          31: [HIKE()]
+        }
+      },
+      {
+        y: 2027, m: 1, label: '2027년 2월', gen: '5기',
+        holidays: { 7: '설날 연휴', 8: '설날 연휴', 9: '대체공휴일' },
+        events: {
+          1:  [E('etc', '종일', '2월 정기 공지 (매월 1일)', '2월 정기 공지', '이번 달 무료 설치 · 원데이 · 정규반 일정 공지'), COACH(), SYS()],
+          3:  [COACH(), SYS()],
+          4:  [...MOGA(), FREE('평일', '19:30~21:30')],
+          7:  [E('etc', '종일', '설날 연휴', '설날 연휴')],
+          8:  [E('etc', '종일', '설날 연휴', '설날 연휴')],
+          9:  [E('etc', '종일', '설날 대체공휴일', '대체공휴일')],
+          10: [COACH(), SYS()],
+          11: [...MOGA(), ONLINE(3)],
+          14: [HIKE(), FREE('주말', '15:30~17:30')],
+          15: [COACH(), SYS()],
+          16: TUE(5, 1, ' (개강)'),
+          17: [...ONEDAY('평일'), SYS()],
+          18: MOGA(),
+          20: [SAT(5, 1, ' (개강)')],
+          21: ONEDAY('주말', ' · 등산 휴무'),
+          22: [COACH(), SYS()],
+          23: TUE(5, 2),
+          24: [COACH(), SYS()],
+          25: [...MOGA(), ONLINE(4)],
+          27: [SAT(5, 2)],
+          28: [HIKE()]
+        }
       }
+    ];
 
-      for (let day = 1; day <= m.days; day++) {
-        const dow = (m.startOffset + day - 1) % 7;
-        const cell = document.createElement('div');
-        const evs = m.events[day] || [];
-        const hasWarn = evs.some(e => e.type === 'warn');
-        const isHoliday = Boolean(m.holidays[day]);
-        cell.className = 'cal-cell' + (hasWarn ? ' has-warn' : isHoliday ? ' holiday' : '');
+    const RECS = [
+      { key: 'free', chip: '처음이라 설치부터', name: '무료 설치 체험반', price: '<span class="price">무료</span>',
+        when: '1/3 (일) 15:30 · 1/14 (목) 19:30', what: 'Aside + Grok 설치 입문 체험', card: 'p-free', filter: 'free' },
+      { key: 'mogakco', chip: '혼자 집중 작업', name: '모각코 (모여서 각자 코딩)', price: '<span class="price">5,000원</span> <span class="sub">공간·음료 실비</span>',
+        when: '매주 목 · 오전 09~13시 / 오후 14~18시', what: '각자 집중 작업 (강의 아님)', card: 'p-mogakco', filter: 'mogakco' },
+      { key: 'oneday', chip: '하루 만에 1~4강 끝내기', name: '하루 완성 원데이', price: '<span class="price">150,000원</span> <span class="sub">/ 얼리버드 120,000원</span>',
+        when: '1/20 (수) · 1/24 (일) · 09:00~16:30', what: '총 6시간 · 정원 4~6명', card: 'p-oneday', filter: 'oneday' },
+      { key: 'regular', chip: '4주 꾸준히 완주', name: '4주 정규 입문반', price: '<span class="price">120,000원</span> <span class="sub">회당 3만 원 꼴</span>',
+        when: '4기 1/5(화)·1/9(토) 개강 · 5기 2/16(화)·2/20(토) 개강', what: '주 1회 2시간 × 4회 · 정원 5명 내외', card: 'p-regular', filter: 'regular' },
+      { key: 'coaching', chip: '내 문제만 1:1 해결', name: '1:1 맞춤 코칭', price: '<span class="price">50,000원</span> <span class="sub">/ 1시간</span>',
+        when: '월 · 수 낮 예약제', what: '3 / 5 / 10회권 할인', card: 'p-coaching', filter: 'coaching' }
+    ];
 
-        const head = document.createElement('div');
-        head.className = 'cal-date' + ((dow === 0 || isHoliday) ? ' sun' : dow === 6 ? ' sat' : '');
-        head.innerHTML = `<span>${day}</span>` + (isHoliday ? `<span style="font-size:10px;color:#F04452">${m.holidays[day]}</span>` : '');
-        cell.appendChild(head);
+    const PKGS = [
+      { n: 1,  total: 50000,  label: '1회',  sub: '5만' },
+      { n: 3,  total: 135000, label: '3회',  sub: '13.5만 · 10%↓' },
+      { n: 5,  total: 210000, label: '5회',  sub: '21만 · 16%↓' },
+      { n: 10, total: 400000, label: '10회', sub: '40만 · 20%↓' }
+    ];
 
-        evs.forEach(ev => {
-          const item = document.createElement('div');
-          const visible = currentFilter === 'all' || ev.type === currentFilter || (currentFilter === 'regular' && ev.type === 'warn');
-          item.className = `ev ${ev.type}` + (visible ? '' : ' hidden');
-          item.dataset.type = ev.type;
-          item.innerHTML = `<span class="ev-time">${ev.time}</span>${ev.label}`;
-          cell.appendChild(item);
-        });
+    const CURR = [
+      { t: '일정·할 일 비서 + 블로그·SNS 자동화', d: '내 하루를 정리해 주는 AI 비서를 만들고, 블로그·SNS 글쓰기를 자동화해 봅니다.',
+        outs: [['🗓️', '일정·할 일 비서'], ['✍️', '블로그·SNS 자동화']] },
+      { t: '나만의 지식창고(LLM Wiki) + 내 홈페이지 배포', d: '흩어진 자료를 AI가 찾아 주는 지식창고로 모으고, 나만의 홈페이지를 실제로 배포합니다.',
+        outs: [['📚', '나만의 지식창고 (LLM Wiki)'], ['🌐', '내 홈페이지 배포']] },
+      { t: '캐릭터 시트 + 유튜브 쇼츠 + 롱폼 영상 제작', d: '나만의 캐릭터 시트를 만들고, 이를 활용해 유튜브 쇼츠와 롱폼 영상을 제작합니다.',
+        outs: [['🧑‍🎨', '캐릭터 시트'], ['📱', '유튜브 쇼츠'], ['🎬', '롱폼 영상']] },
+      { t: '나만의 대시보드 + 하루 루틴 발표 & 공유회', d: '지금까지 만든 도구를 대시보드로 묶고, 나의 AI 하루 루틴을 발표하며 마무리합니다.',
+        outs: [['📊', '나만의 대시보드'], ['🎤', '하루 루틴 발표 & 공유회']] }
+    ];
 
-        grid.appendChild(cell);
+    const R = (cat, b, s) => ({ cat, b, s });
+    const RHYTHM = [
+      { d: '월', items: [R('coaching', '1:1 코칭', '낮 예약제'), R('etc', '시스템 강의', '19:00 · 미정')] },
+      { d: '화', items: [R('regular', '정규반 오전', '10:00~12:00'), R('regular', '정규반 저녁', '19:30~21:30')] },
+      { d: '수', items: [R('coaching', '1:1 코칭', '낮 예약제'), R('oneday', '원데이 (평일)', '월 1회 · 09:00~16:30')] },
+      { d: '목', items: [R('mogakco', '모각코', '09~13 / 14~18'), R('online', '온라인 미팅', '격주 20:00~22:00'), R('free', '무료 설치 (평일)', '월 1회 · 19:30')] },
+      { d: '금', items: [R('etc', '정기 일정 없음', '여유 · 개별 업무')] },
+      { d: '토', cls: 'sat', items: [R('regular', '정규반 주말', '15:30~17:30')] },
+      { d: '일', cls: 'sun', items: [R('etc', '등산 모임', '08:00'), R('free', '무료 설치 (주말)', '월 1회 · 15:30'), R('oneday', '원데이 (주말)', '월 1회 · 09:00~16:30')] }
+    ];
+
+    const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+    /* ───────── State ───────── */
+    const state = { month: 0, view: 'cal', filter: 'all', day: null, rec: 0, od: 'regular', pkg: 1, step: 0 };
+    const matches = (ev) => state.filter === 'all' || ev.cat === state.filter;
+
+    /* ───────── Recommender ───────── */
+    const chipsEl = $('#chips');
+    chipsEl.innerHTML = RECS.map((r, i) => `<button type="button" class="chip" data-rec="${i}" aria-pressed="${i === state.rec}"><span class="n">${i + 1}</span>${esc(r.chip)}</button>`).join('');
+    function renderRec() {
+      const r = RECS[state.rec];
+      const el = $('#rec');
+      el.innerHTML = `
+        <div>
+          <p class="rec-label">추천 과정</p>
+          <p class="rec-name">${esc(r.name)}</p>
+          <dl class="rec-rows">
+            <div class="rec-row"><dt>가격</dt><dd>${r.price}</dd></div>
+            <div class="rec-row"><dt>다음 일정</dt><dd>${esc(r.when)}</dd></div>
+            <div class="rec-row"><dt>특징</dt><dd>${esc(r.what)}</dd></div>
+          </dl>
+        </div>
+        <div class="rec-actions">
+          <button type="button" class="btn btn-primary" data-act="cal">달력에서 일정 보기</button>
+          <button type="button" class="btn btn-secondary" data-act="card">과정 자세히 보기</button>
+        </div>`;
+      el.classList.remove('anim-in'); void el.offsetWidth; el.classList.add('anim-in');
+    }
+    chipsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rec]'); if (!b) return;
+      state.rec = +b.dataset.rec; press($$('.chip', chipsEl), b); renderRec();
+    });
+    $('#rec').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const r = RECS[state.rec];
+      if (b.dataset.act === 'cal') {
+        state.filter = r.filter; state.month = 0; state.day = null;
+        syncCalControls(); renderCal();
+        $('#calendar').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        goCard(r.card);
       }
+    });
 
-      const noteEl = document.getElementById('monthNote');
-      noteEl.className = `callout ${m.noteClass}`;
-      noteEl.innerHTML = m.note;
+    function goCard(id) {
+      setPView('cards');
+      const card = document.getElementById(id);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 1800);
     }
 
-    document.getElementById('monthTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.month-tab');
-      if (!btn) return;
-      document.querySelectorAll('.month-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentMonth = btn.dataset.month;
-      renderCalendar();
+    /* ───────── Programs ───────── */
+    const pBtns = $$('[data-pview]');
+    function setPView(v) {
+      $('#pv-cards').hidden = v !== 'cards';
+      $('#pv-table').hidden = v !== 'table';
+      press(pBtns, pBtns.find((b) => b.dataset.pview === v));
+    }
+    pBtns.forEach((b) => b.addEventListener('click', () => setPView(b.dataset.pview)));
+    $('#pv-table tbody').addEventListener('click', (e) => {
+      const tr = e.target.closest('tr[data-go]'); if (tr) goCard(tr.dataset.go);
     });
 
-    document.getElementById('calFilters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      renderCalendar();
+    // One-day price toggle
+    const odBtns = $$('[data-od]');
+    function renderOD() {
+      $('#od-price').innerHTML = state.od === 'early'
+        ? '<span class="price" style="color:var(--blue)">120,000</span><span class="price-unit">원</span><span class="price-was">150,000원</span><span class="price-save">3만 원 할인</span>'
+        : '<span class="price">150,000</span><span class="price-unit">원</span><span class="tag">얼리버드 120,000원</span>';
+    }
+    odBtns.forEach((b) => b.addEventListener('click', () => { state.od = b.dataset.od; press(odBtns, b); renderOD(); }));
+
+    // Coaching package calculator
+    const pkgEl = $('#pkg');
+    pkgEl.innerHTML = PKGS.map((p, i) => `<button type="button" data-pkg="${i}" aria-pressed="${i === state.pkg}"><b>${p.label}</b><span>${p.sub}</span></button>`).join('');
+    function renderPkg() {
+      const p = PKGS[state.pkg];
+      const save = 50000 * p.n - p.total;
+      $('#pkg-out').innerHTML = `
+        <div><dt>총 금액</dt><dd>${won(p.total)}</dd></div>
+        <div><dt>1시간당</dt><dd>${won(p.total / p.n)}</dd></div>
+        <div class="save"><dt>절약</dt><dd>${save ? '−' + won(save) : '—'}</dd></div>`;
+    }
+    pkgEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pkg]'); if (!b) return;
+      state.pkg = +b.dataset.pkg; press($$('button', pkgEl), b); renderPkg();
     });
 
-    renderCalendar();
+    /* ───────── Calendar ───────── */
+    const filtersEl = $('#filters');
+    const FILTERS = [['all', '전체'], ...Object.entries(CATS)];
+    function renderFilters() {
+      const evs = Object.values(MONTHS[state.month].events).flat();
+      filtersEl.innerHTML = FILTERS.map(([k, label]) => {
+        const n = k === 'all' ? evs.length : evs.filter((e) => e.cat === k).length;
+        return `<button type="button" class="fpill ${k === 'all' ? '' : 'c-' + k}" data-filter="${k}" aria-pressed="${state.filter === k}">${k === 'all' ? '' : '<i></i>'}${esc(label)}<span class="cnt">${n}</span></button>`;
+      }).join('');
+    }
+    filtersEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-filter]'); if (!b) return;
+      state.filter = b.dataset.filter; renderCal();
+    });
+    $('#legend').innerHTML = Object.entries(CATS).map(([k, l]) => `<span class="c-${k}"><i></i>${esc(l)}</span>`).join('');
+
+    const mBtns = $$('[data-month]');
+    const vBtns = $$('[data-cview]');
+    function syncCalControls() {
+      press(mBtns, mBtns[state.month]);
+      press(vBtns, vBtns.find((b) => b.dataset.cview === state.view));
+      $('#cv-cal').hidden = state.view !== 'cal';
+      $('#cv-list').hidden = state.view !== 'list';
+    }
+    mBtns.forEach((b) => b.addEventListener('click', () => { state.month = +b.dataset.month; state.day = null; syncCalControls(); renderCal(); }));
+    vBtns.forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.cview; syncCalControls(); renderCal(); }));
+
+    const dayInfo = (M, d) => {
+      const dow = new Date(M.y, M.m, d).getDay();
+      return { dow, hol: M.holidays[d] || '', evs: M.events[d] || [] };
+    };
+
+    function pickDefaultDay(M, days) {
+      if (state.day && (M.events[state.day] || []).some(matches)) return state.day;
+      for (let d = 1; d <= days; d++) if ((M.events[d] || []).some(matches)) return d;
+      return state.day || 1;
+    }
+
+    function renderCal() {
+      const M = MONTHS[state.month];
+      const first = new Date(M.y, M.m, 1).getDay();
+      const days = new Date(M.y, M.m + 1, 0).getDate();
+      state.day = pickDefaultDay(M, days);
+      renderFilters();
+
+      // Grid
+      let html = '';
+      for (let i = 0; i < first; i++) html += '<div class="day blank" aria-hidden="true"></div>';
+      for (let d = 1; d <= days; d++) {
+        const { dow, hol, evs } = dayInfo(M, d);
+        const shown = evs.filter(matches);
+        const cls = ['day', dow === 0 && 'sun', dow === 6 && 'sat', hol && 'hol', state.day === d && 'sel', evs.length && !shown.length && 'dim'].filter(Boolean).join(' ');
+        const list = shown.length ? shown : evs;
+        const pills = list.slice(0, 3).map((e) => `<span class="pill c-${e.cat}">${esc(e.short)}</span>`).join('');
+        const more = list.length > 3 ? `<span class="more">+${list.length - 3}개 더</span>` : '';
+        const dots = list.slice(0, 5).map((e) => `<i class="c-${e.cat}"></i>`).join('');
+        const label = `${M.m + 1}월 ${d}일 ${DOW[dow]}요일${hol ? ' ' + hol : ''}, 일정 ${shown.length}개`;
+        html += `<button type="button" class="${cls}" data-day="${d}" aria-label="${esc(label)}" aria-pressed="${state.day === d}">
+          <span class="day-num">${d}</span>${hol && hol !== evs[0]?.short ? `<span class="day-hol">${esc(hol)}</span>` : ''}
+          <span class="pills">${pills}</span>${more}<span class="dots">${dots}</span></button>`;
+      }
+      const tail = (7 - ((first + days) % 7)) % 7;
+      for (let i = 0; i < tail; i++) html += '<div class="day blank" aria-hidden="true"></div>';
+      $('#cal-grid').innerHTML = html;
+
+      renderDetail();
+      renderList();
+    }
+
+    const evItem = (e, off) => `
+      <li class="ev c-${e.cat}${off ? ' off' : ''}">
+        <div>
+          <div class="ev-time">${esc(e.time)}${/\d/.test(e.time) ? '<em>KST</em>' : ''}<span class="badge">${esc(CATS[e.cat])}</span></div>
+          <div class="ev-title">${esc(e.title)}</div>
+          ${e.desc ? `<div class="ev-desc">${esc(e.desc)}</div>` : ''}
+        </div>
+      </li>`;
+
+    function renderDetail() {
+      const M = MONTHS[state.month];
+      const d = state.day;
+      const { dow, hol, evs } = dayInfo(M, d);
+      const n = evs.filter(matches).length;
+      const el = $('#detail');
+      el.innerHTML = `
+        <p class="detail-date">${M.m + 1}월 ${d}일 (${DOW[dow]})</p>
+        <p class="detail-sub">${hol ? esc(hol) + ' · ' : ''}${evs.length ? `일정 ${evs.length}개${state.filter !== 'all' ? ` · ${esc(CATS[state.filter])} ${n}개` : ''}` : '등록된 일정 없음'}</p>
+        ${evs.length ? `<ul class="ev-list">${evs.map((e) => evItem(e, !matches(e))).join('')}</ul>` : '<p class="empty">이 날은 예정된 일정이 없어요.</p>'}`;
+      el.classList.remove('anim-in'); void el.offsetWidth; el.classList.add('anim-in');
+    }
+
+    function renderList() {
+      const M = MONTHS[state.month];
+      const days = new Date(M.y, M.m + 1, 0).getDate();
+      let html = '';
+      for (let d = 1; d <= days; d++) {
+        const { dow, hol, evs } = dayInfo(M, d);
+        const shown = evs.filter(matches);
+        if (!shown.length) continue;
+        const cls = ['lday', dow === 0 && 'sun', dow === 6 && 'sat', hol && 'hol'].filter(Boolean).join(' ');
+        html += `<div class="${cls}"><div class="lday-date"><b>${d}</b><span>${DOW[dow]}</span></div><ul class="ev-list">${shown.map((e) => evItem(e, false)).join('')}</ul></div>`;
+      }
+      $('#cv-list').innerHTML = html || '<p class="empty">선택한 카테고리의 일정이 이 달에는 없어요.</p>';
+    }
+
+    $('#cal-grid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-day]'); if (!b) return;
+      state.day = +b.dataset.day;
+      $$('.day.sel', $('#cal-grid')).forEach((x) => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('sel'); b.setAttribute('aria-pressed', 'true');
+      renderDetail();
+      if (window.matchMedia('(max-width: 960px)').matches) {
+        const det = $('#detail');
+        const r = det.getBoundingClientRect();
+        if (r.top > window.innerHeight - 120) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    /* ───────── Curriculum ───────── */
+    const stepsEl = $('#steps');
+    stepsEl.innerHTML = CURR.map((c, i) => `<button type="button" class="step" role="tab" data-step="${i}" aria-selected="${i === state.step}"><span class="s-n">${i + 1}차시</span><span class="s-t">${esc(c.t)}</span></button>`).join('');
+    function renderStep() {
+      const c = CURR[state.step];
+      $$('.step', stepsEl).forEach((b, i) => b.setAttribute('aria-selected', String(i === state.step)));
+      $('#progress').style.width = `${(state.step + 1) * 25}%`;
+      const el = $('#step-panel');
+      el.innerHTML = `
+        <p class="sec-kicker">${state.step + 1}차시 · 2시간</p>
+        <h3>${esc(c.t)}</h3>
+        <p>${esc(c.d)}</p>
+        <div class="outs">${c.outs.map(([ic, t]) => `<div class="out"><span class="out-ic" aria-hidden="true">${ic}</span><b>${esc(t)}</b></div>`).join('')}</div>
+        <div class="step-nav">
+          <button type="button" class="btn btn-secondary" data-nav="-1" ${state.step === 0 ? 'disabled' : ''}>← 이전 차시</button>
+          <button type="button" class="btn btn-primary" data-nav="1" ${state.step === 3 ? 'disabled' : ''}>다음 차시 →</button>
+        </div>`;
+      el.classList.remove('anim-in'); void el.offsetWidth; el.classList.add('anim-in');
+    }
+    stepsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-step]'); if (!b) return;
+      state.step = +b.dataset.step; renderStep();
+    });
+    $('#step-panel').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-nav]'); if (!b) return;
+      state.step = Math.min(3, Math.max(0, state.step + +b.dataset.nav)); renderStep();
+    });
+
+    /* ───────── Weekly rhythm ───────── */
+    $('#rhythm-strip').innerHTML = RHYTHM.map((r) => `
+      <div class="rday ${r.cls || ''}">
+        <div class="rday-h">${r.d}</div>
+        <div class="rday-items">${r.items.map((it) => `<div class="ritem c-${it.cat}"><b>${esc(it.b)}</b><span>${esc(it.s)}</span></div>`).join('')}</div>
+      </div>`).join('');
+
+    /* ───────── Init ───────── */
+    renderRec();
+    renderOD();
+    renderPkg();
+    syncCalControls();
+    renderCal();
+    renderStep();
+  })();
   </script>
 </body>
 </html>
