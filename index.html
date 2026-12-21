@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 빌더스 랩 · 2027년 1월 커리큘럼 & 운영 일정표</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --text-primary: #191F28;
+      --text-secondary: #4E5968;
+      --text-tertiary: #8B95A1;
+      --blue: #3182F6;
+      --blue-bg: #E8F3FF;
+      --green: #03B26C;
+      --green-bg: #E8FAF3;
+      --orange: #F59E0B;
+      --orange-bg: #FEF3C7;
+      --purple: #7C3AED;
+      --purple-bg: #F3E8FF;
+      --red: #F04452;
+      --red-bg: #FFEBEE;
+      --border: #E5E8EB;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 12px rgba(25, 31, 40, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    /* Sticky Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 244, 246, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 232, 235, 0.7);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--surface);
+      color: var(--blue);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .hero-stats {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--blue-bg); color: var(--blue); }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-orange { background: var(--orange-bg); color: #B45309; }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-gray { background: #F2F4F6; color: var(--text-secondary); }
+
+    /* Ladder Grid */
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .ladder-item {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .ladder-item:hover { border-color: var(--border); }
+    .ladder-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+    .ladder-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ladder-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .ladder-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Track Pills */
+    .track-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .track-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #fff;
+    }
+    .track-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+    .track-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 4-week Curriculum */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .week-card {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .week-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .week-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .week-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .week-list li::before {
+      content: "· ";
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    /* Weekly Timetable */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    table.tt {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+    table.tt th, table.tt td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.tt th {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    table.tt tr:last-child td { border-bottom: none; }
+    .day-col {
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      width: 64px;
+    }
+    .slot-chip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+    .slot-meta {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Calendar Filter + Grid */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .cal-grid-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(126px, 1fr));
+      gap: 8px;
+      min-width: 880px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 6px 0;
+    }
+    .cal-dow.sun { color: var(--red); }
+    .cal-dow.sat { color: var(--blue); }
+    .cal-cell {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+    .cal-cell.empty {
+      background: transparent;
+      min-height: 0;
+    }
+    .cal-cell.has-warn {
+      border-color: rgba(240, 68, 82, 0.35);
+      background: #FFF9FA;
+    }
+    .cal-date {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cal-date.sun { color: var(--red); }
+    .cal-date.sat { color: var(--blue); }
+    .ev {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 7px;
+      border-radius: 8px;
+      line-height: 1.35;
+    }
+    .ev-time {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+    .ev.batch4 { background: var(--blue-bg); color: #1B64DA; }
+    .ev.free { background: var(--green-bg); color: #027A48; }
+    .ev.oneday { background: var(--orange-bg); color: #92400E; }
+    .ev.coaching { background: var(--purple-bg); color: #6D28D9; }
+    .ev.existing { background: #E5E8EB; color: #4E5968; }
+    .ev.warn { background: var(--red-bg); color: var(--red); }
+    .ev.hidden { display: none; }
+
+    /* Callout & Roadmap */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .callout.warn-box { background: var(--red-bg); color: #991B1B; }
+    .callout.info-box { background: var(--blue-bg); color: #1E40AF; }
+    .callout strong { font-weight: 800; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .rm-card {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .rm-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .rm-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .rm-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      margin-top: 28px;
+      padding: 0 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-stats, .ladder-grid, .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .track-grid, .roadmap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 16px 14px 0; gap: 14px; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 23px; }
+      .card { padding: 22px 18px; }
+      .section-head h2 { font-size: 18px; }
+      .hero-stats, .ladder-grid, .week-grid { grid-template-columns: 1fr; }
+      .nav-inner { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span>AI 빌더스 랩</div>
+      <div class="nav-links">
+        <a href="#ladder">상품 사다리</a>
+        <a href="#curriculum">4기 커리큘럼</a>
+        <a href="#weekly">주간 시간표</a>
+        <a href="#calendar">1월 달력</a>
+        <a href="#batch5">5기 로드맵</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">2027년 1월 운영안 · 동탄 본진 (KST)</div>
+      <h1>AI 빌더스 랩 1월 커리큘럼 &amp; 운영 일정표</h1>
+      <p>설명보다 먼저 만들고 실행하며 배우는 성인 소규모 실습 과정입니다. 1월은 3기 종강과 4기 완주에 집중하면서, 격주 무료 설치반 · 토요일 원데이 · 주간 1:1 코칭이 겹치지 않게 돌아가도록 설계했습니다.</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">기본 스택</div>
+          <div class="stat-value">Grok + Aside</div>
+          <div class="stat-sub">매 회차 결과물 1개 완성</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">4기 정규반 (확정)</div>
+          <div class="stat-value">주 3개 반 · 4주</div>
+          <div class="stat-sub">화 오전 · 화 저녁 · 토 오후</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">무료 설치 체험반</div>
+          <div class="stat-value">격주 교차 · 주 1회</div>
+          <div class="stat-sub">1·3·5주 일 / 2·4주 목</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">5기 개강 시점</div>
+          <div class="stat-value">설 연휴 직후</div>
+          <div class="stat-sub">2/16(화) · 2/20(토) 예정</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Ladder & Tracks -->
+    <section class="card" id="ladder">
+      <div class="section-head">
+        <div>
+          <h2>1. 상품 사다리 &amp; 반 구성</h2>
+          <p>무료 설치 체험으로 문턱을 낮추고, 원데이·4주 정규·심화/1:1로 자연스럽게 이어지는 구조입니다.</p>
+        </div>
+        <span class="badge b-blue">성인 전용 · 소규모 6~10명</span>
+      </div>
+
+      <div class="ladder-grid">
+        <div class="ladder-item">
+          <span class="ladder-step">STEP 1 · 유입</span>
+          <div class="ladder-title">무료 설치 체험반</div>
+          <div class="ladder-price">무료 (노쇼 방지 예약금 권장)</div>
+          <div class="ladder-desc">격주 평일(목 저녁) · 주말(일 오후) 교차 운영. Aside + Grok 설치와 첫 명령 실행 체험.</div>
+        </div>
+        <div class="ladder-item">
+          <span class="ladder-step">STEP 2 · 즉시 전환</span>
+          <div class="ladder-title">대표 원데이 클래스</div>
+          <div class="ladder-price">3~5만 원대 · 2.5시간</div>
+          <div class="ladder-desc">토 오전(1/16·23·30) 운영. 5기까지 기다리지 않고 핵심 결과물 1개를 바로 완성.</div>
+        </div>
+        <div class="ladder-item">
+          <span class="ladder-step">STEP 3 · 메인 정규</span>
+          <div class="ladder-title">4주 정규 기수반</div>
+          <div class="ladder-price">12만 원~ · 주 1회 2시간</div>
+          <div class="ladder-desc">비서·자동화·홈페이지·영상·대시보드까지 4주 완주 후 결과물 공유회 &amp; 후기 이벤트.</div>
+        </div>
+        <div class="ladder-item">
+          <span class="ladder-step">STEP 4 · 고단가</span>
+          <div class="ladder-title">심화반 / 1:1 코칭</div>
+          <div class="ladder-price">심화 24만대 · 1:1 회당 8만대</div>
+          <div class="ladder-desc">수료생 및 자영업자·1인 기업 맞춤 자동화 구축. 1:1은 월·수·목 주간 예약제(주 2~3건 상한).</div>
+        </div>
+      </div>
+
+      <div class="track-grid">
+        <div class="track-card">
+          <span class="badge b-blue">입문반 (4기 메인)</span>
+          <h3>내 손 안의 AI 비서 만들기</h3>
+          <p>비전공 초보자 눈높이로 일정·메일·문서·홈페이지·영상 기초를 4주 안에 한 번씩 직접 만들어 봅니다.</p>
+        </div>
+        <div class="track-card">
+          <span class="badge b-orange">사장님반 (자영업·1인 기업)</span>
+          <h3>업무 시간 줄이는 실전 자동화</h3>
+          <p>반복 응대, 블로그·홍보, 숫자 대시보드 등 Grok 구독료를 업무 시간 절감으로 회수하는 실무 중심 트랙.</p>
+        </div>
+        <div class="track-card">
+          <span class="badge b-purple">인플루언서반 (콘텐츠 특화)</span>
+          <h3>캐릭터·블로그·쇼츠·롱폼 파이프라인</h3>
+          <p>나만의 캐릭터 시트와 글·영상 제작 루틴을 묶어 꾸준히 발행할 수 있는 콘텐츠 자동화 트랙.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4기 4주 커리큘럼 -->
+    <section class="card" id="curriculum">
+      <div class="section-head">
+        <div>
+          <h2>2. 4기 정규 4주 커리큘럼 (확정안)</h2>
+          <p>사전 무료 설치반(1/3 일) 이후, 매주 화요일(오전/저녁) · 토요일(오후) 동일 커리큘럼으로 4주 완주합니다.</p>
+        </div>
+        <span class="badge b-green">1/5 개강 → 1/30 종강</span>
+      </div>
+
+      <div class="week-grid">
+        <div class="week-card">
+          <div class="week-num">1차시 · 1/5(화) · 1/9(토)</div>
+          <div class="week-title">일정·할 일 비서 + 블로그·SNS 자동화</div>
+          <ul class="week-list">
+            <li>구글 캘린더·지메일 연결해 매일 아침 브리핑 받기</li>
+            <li>블로그 초안과 SNS 글 자동 작성 흐름 만들기</li>
+          </ul>
+        </div>
+        <div class="week-card">
+          <div class="week-num">2차시 · 1/12(화) · 1/16(토)</div>
+          <div class="week-title">나만의 지식창고 + 내 홈페이지</div>
+          <ul class="week-list">
+            <li>흩어진 자료를 출처 달린 나만의 위키 노트로 정리</li>
+            <li>내 소개·서비스 홈페이지를 만들고 바로 공개 배포</li>
+          </ul>
+        </div>
+        <div class="week-card">
+          <div class="week-num">3차시 · 1/19(화) · 1/23(토)</div>
+          <div class="week-title">캐릭터 시트 + 쇼츠 + 롱폼</div>
+          <ul class="week-list">
+            <li>앞·옆·뒤 모습과 표정이 담긴 캐릭터 시트 1장 제작</li>
+            <li>같은 캐릭터로 30초 세로 쇼츠 · 1~3분 가로 롱폼 완성</li>
+          </ul>
+        </div>
+        <div class="week-card">
+          <div class="week-num">4차시 · 1/26(화) · 1/30(토)</div>
+          <div class="week-title">나만의 대시보드 &amp; 최종 발표</div>
+          <ul class="week-list">
+            <li>내 숫자를 한 화면에 모은 대시보드와 검산표 제작</li>
+            <li>4주 결과물을 하루 루틴으로 묶어 공유회 발표</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Weekly Fixed Rhythm -->
+    <section class="card" id="weekly">
+      <div class="section-head">
+        <div>
+          <h2>3. 1월 주간 고정 타임테이블 (겹침 제로)</h2>
+          <p>정규반(화·토)과 무료 설치반(목·일 격주 교차), 원데이(토 오전), 1:1 코칭(월·수·목 낮)을 요일별로 분리했습니다.</p>
+        </div>
+        <span class="badge b-gray">모든 시각 KST 기준</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tt">
+          <thead>
+            <tr>
+              <th>요일</th>
+              <th>오전 (10:00~12:00)</th>
+              <th>오후 (14:00~17:30)</th>
+              <th>저녁 (19:00~21:30)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day-col">월</td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">사전 예약제</span></td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">사전 예약제</span></td>
+              <td><span class="slot-chip b-gray">기존 일정</span><span class="slot-meta">1/4 쇼츠 4차시 · 독서모임 · 미정 시스템 강의</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">화</td>
+              <td><span class="slot-chip b-blue">4기 화 오전반</span><span class="slot-meta">10:00~12:00 (1/5·12·19·26)</span></td>
+              <td><span class="slot-chip b-gray">휴식 · 수업 준비</span><span class="slot-meta">1:1 배정 제외</span></td>
+              <td><span class="slot-chip b-blue">4기 화 저녁반</span><span class="slot-meta">19:30~21:30 (※ 1/5 독서모임 겹침 확인)</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">수</td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">1/6 3기 종강 후 1/13~ 오픈</span></td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">사전 예약제 (주 2~3건 상한)</span></td>
+              <td><span class="slot-chip b-gray">기존 일정</span><span class="slot-meta">1/6 3기 종강 · 1/20·27 미정 시스템 강의</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">목</td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">사전 예약제</span></td>
+              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">사전 예약제 · 법인 업무</span></td>
+              <td><span class="slot-chip b-green">무료 설치 체험반 (격주)</span><span class="slot-meta">19:30~21:30 · 2·4주차 (1/14, 1/28)</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">금</td>
+              <td><span class="slot-chip b-gray">법인 · 기획 업무</span><span class="slot-meta">필요 시 1:1 예비</span></td>
+              <td><span class="slot-chip b-gray">당근 모임 2건 (고정)</span><span class="slot-meta">14:00 사업가 모임 · 17:00 @ 모임</span></td>
+              <td><span class="slot-chip b-gray">휴식 / 네트워킹</span><span class="slot-meta">1/29(금) 3·4기 치킨데이 후보</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">토</td>
+              <td><span class="slot-chip b-orange">대표 원데이 클래스</span><span class="slot-meta">10:00~12:30 (1/9 3기 종강 → 1/16·23·30)</span></td>
+              <td><span class="slot-chip b-blue">4기 주말반</span><span class="slot-meta">15:30~17:30 (1/9·16·23·30)</span></td>
+              <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">추가 일정 없음</span></td>
+            </tr>
+            <tr>
+              <td class="day-col">일</td>
+              <td><span class="slot-chip b-gray">등산 모임</span><span class="slot-meta">08:00~10:00 (고정)</span></td>
+              <td><span class="slot-chip b-green">무료 설치 체험반 (격주)</span><span class="slot-meta">15:30~17:30 · 1·3·5주차 (1/3, 1/17, 1/31)</span></td>
+              <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">주간 정리</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info-box">
+        <div>💡</div>
+        <div><strong>격주 교차 무료 설치반의 장점:</strong> 1·3·5주 일요일(1/3, 1/17, 1/31)과 2·4주 목요일(1/14, 1/28)을 엇갈려 열면 <strong>제레미는 주 1회만 진행</strong>하면서도 매주 평일·주말 신규 유입이 끊기지 않고, 회차당 인원도 뭉쳐 전환율이 올라갑니다.</div>
+      </div>
+    </section>
+
+    <!-- Section 4: January 2027 Calendar -->
+    <section class="card" id="calendar">
+      <div class="section-head">
+        <div>
+          <h2>4. 2027년 1월 한 달 일정표</h2>
+          <p>버튼을 눌러 과정별로 필터링해 볼 수 있어요. 기존 캘린더 확정 일정과 신규 추가안을 함께 담았습니다.</p>
+        </div>
+      </div>
+
+      <div class="filters" id="calFilters">
+        <button class="filter-btn active" data-filter="all">전체 보기</button>
+        <button class="filter-btn" data-filter="batch4">4기 정규반</button>
+        <button class="filter-btn" data-filter="free">무료 설치반 (격주)</button>
+        <button class="filter-btn" data-filter="oneday">원데이 클래스</button>
+        <button class="filter-btn" data-filter="coaching">1:1 코칭 슬롯</button>
+        <button class="filter-btn" data-filter="existing">기존 일정</button>
+      </div>
+
+      <div class="cal-grid-wrap">
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="callout warn-box">
+        <div>⚠️</div>
+        <div><strong>사전 확인 1건 (1/5 화요일 저녁):</strong> 이미 등록된 <code>[4기 화 저녁반] 1차시 (19:30~21:30)</code>와 <code>[외부] 독서모임 (19:00~21:00)</code>이 겹쳐 있습니다. 이날 독서모임 불참 또는 4기 화 저녁반 조정 여부를 확정해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- Section 5: Batch 5 Roadmap -->
+    <section class="card" id="batch5">
+      <div class="section-head">
+        <div>
+          <h2>5. 5기 개강 로드맵 (2주 간격 대신 설 연휴 직후)</h2>
+          <p>1월 셋째 주(2주 간격)에 5기를 열면 설 연휴(2/7~2/9)와 정면 충돌하고 강의·모집 과부하가 생깁니다.</p>
+        </div>
+        <span class="badge b-blue">월 1기수 리듬 권장</span>
+      </div>
+
+      <div class="roadmap">
+        <div class="rm-card">
+          <div class="rm-date">1/14(목) · 1/17(일) · 1/28(목) · 1/31(일)</div>
+          <div class="rm-title">1월 격주 무료 설치반 → 5기 대기자 확보</div>
+          <div class="rm-desc">무료 설치반 참석자 중 바로 배우고 싶은 분은 토 오전 원데이로 전환하고, 정규반 희망자는 5기 사전 예약으로 모읍니다.</div>
+        </div>
+        <div class="rm-card">
+          <div class="rm-date">2/7(일) ~ 2/9(화)</div>
+          <div class="rm-title">설날 연휴 휴식 &amp; 5기 모집 마감</div>
+          <div class="rm-desc">4기 수료 피드백을 반영해 교안을 다듬고, 법인 설립 실무와 5기 마감 안내에 집중합니다.</div>
+        </div>
+        <div class="rm-card">
+          <div class="rm-date">2/14(일) 설치반 → 2/16(화) · 2/20(토)</div>
+          <div class="rm-title">5기 정규 4주 깔끔하게 개강</div>
+          <div class="rm-desc">휴강 없이 4주 연속 완주 가능. 1~4기 수료생 대상 심화반(사장님반·인플루언서반)도 이때 첫 개설 검토.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AI 빌더스 랩 · 2027년 1월 운영안 (2026.12.21 KST 기준 · #빌더스 TF 취합본)
+  </footer>
+
+  <script>
+    const dows = ['일', '월', '화', '수', '목', '금', '토'];
+    // Jan 1, 2027 is Friday (index 5 in Sun=0..Sat=6)
+    const startOffset = 5;
+    const daysInJan = 31;
+
+    const eventsByDay = {
+      1: [
+        { type: 'existing', time: '종일', label: '새해첫날 · 상해 귀국' }
+      ],
+      3: [
+        { type: 'existing', time: '08:00', label: '등산 모임' },
+        { type: 'free', time: '15:30', label: '[확정] 4기 무료 설치반' }
+      ],
+      4: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '20:00', label: '쇼핑 쇼츠 1기 4차시' }
+      ],
+      5: [
+        { type: 'batch4', time: '10:00', label: '4기 화 오전 1차시' },
+        { type: 'batch4', time: '19:30', label: '4기 화 저녁 1차시' },
+        { type: 'warn', time: '19:00 겹침', label: '[외부] 독서모임 확인' }
+      ],
+      6: [
+        { type: 'existing', time: '10:00 / 19:00', label: '3기 수 오전·저녁 종강' }
+      ],
+      7: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' }
+      ],
+      8: [
+        { type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }
+      ],
+      9: [
+        { type: 'existing', time: '10:00', label: '3기 토 오전 종강' },
+        { type: 'batch4', time: '15:30', label: '4기 주말반 1차시' }
+      ],
+      10: [
+        { type: 'existing', time: '08:00', label: '등산 모임' }
+      ],
+      11: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '19:00', label: '[외부] 독서모임' }
+      ],
+      12: [
+        { type: 'batch4', time: '10:00', label: '4기 화 오전 2차시' },
+        { type: 'batch4', time: '19:30', label: '4기 화 저녁 2차시' }
+      ],
+      13: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' }
+      ],
+      14: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'free', time: '19:30', label: '[신규] 무료 설치반 (평일)' }
+      ],
+      15: [
+        { type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }
+      ],
+      16: [
+        { type: 'oneday', time: '10:00', label: '[신규] 원데이 클래스 #1' },
+        { type: 'batch4', time: '15:30', label: '4기 주말반 2차시' }
+      ],
+      17: [
+        { type: 'existing', time: '08:00', label: '등산 모임' },
+        { type: 'free', time: '15:30', label: '[신규] 무료 설치반 (주말)' }
+      ],
+      18: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '19:00', label: '독서모임 / 미정 강의' }
+      ],
+      19: [
+        { type: 'batch4', time: '10:00', label: '4기 화 오전 3차시' },
+        { type: 'batch4', time: '19:30', label: '4기 화 저녁 3차시' }
+      ],
+      20: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
+      ],
+      21: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' }
+      ],
+      22: [
+        { type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' }
+      ],
+      23: [
+        { type: 'oneday', time: '10:00', label: '[신규] 원데이 클래스 #2' },
+        { type: 'batch4', time: '15:30', label: '4기 주말반 3차시' }
+      ],
+      24: [
+        { type: 'existing', time: '08:00', label: '등산 모임' }
+      ],
+      25: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '19:00', label: '독서모임 / 미정 강의' }
+      ],
+      26: [
+        { type: 'batch4', time: '10:00', label: '4기 화 오전 4차시(종강)' },
+        { type: 'batch4', time: '19:30', label: '4기 화 저녁 4차시(종강)' }
+      ],
+      27: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
+      ],
+      28: [
+        { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 예약 슬롯' },
+        { type: 'free', time: '19:30', label: '[신규] 무료 설치반 (평일)' }
+      ],
+      29: [
+        { type: 'existing', time: '14:00 / 17:00', label: '사업가·@ 당근 모임' },
+        { type: 'existing', time: '저녁(후보)', label: '3·4기 치킨데이/공유회' }
+      ],
+      30: [
+        { type: 'oneday', time: '10:00', label: '[신규] 원데이 클래스 #3' },
+        { type: 'batch4', time: '15:30', label: '4기 주말반 4차시(종강)' }
+      ],
+      31: [
+        { type: 'existing', time: '08:00', label: '등산 모임' },
+        { type: 'free', time: '15:30', label: '[신규] 5기 사전 무료 설치반' }
+      ]
+    };
+
+    const grid = document.getElementById('calGrid');
+    dows.forEach((d, idx) => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '');
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    for (let i = 0; i < startOffset; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell empty';
+      grid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInJan; day++) {
+      const dow = (startOffset + day - 1) % 7;
+      const cell = document.createElement('div');
+      const evs = eventsByDay[day] || [];
+      const hasWarn = evs.some(e => e.type === 'warn');
+      cell.className = 'cal-cell' + (hasWarn ? ' has-warn' : '');
+
+      const head = document.createElement('div');
+      head.className = 'cal-date' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '');
+      head.innerHTML = `<span>${day}</span>` + (day === 1 ? '<span style="font-size:10px;color:#F04452">신정</span>' : '');
+      cell.appendChild(head);
+
+      evs.forEach(ev => {
+        const item = document.createElement('div');
+        item.className = `ev ${ev.type}`;
+        item.dataset.type = ev.type;
+        item.innerHTML = `<span class="ev-time">${ev.time}</span>${ev.label}`;
+        cell.appendChild(item);
+      });
+
+      grid.appendChild(cell);
+    }
+
+    document.getElementById('calFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('#calGrid .ev').forEach(ev => {
+        if (f === 'all' || ev.dataset.type === f || (f === 'batch4' && ev.dataset.type === 'warn')) {
+          ev.classList.remove('hidden');
+        } else {
+          ev.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
