@@ -723,13 +723,13 @@
           <div class="step-panel" id="step-panel" role="tabpanel"></div>
 
           <div class="oneday">
-            <h3>하루 완성 원데이는 1~4강을 하루에</h3>
-            <p class="sub">4주 과정의 1~4강을 오전 · 오후 두 블록, 총 6시간에 압축해 진행해요.</p>
+            <h3>하루 완성 원데이는 결과물 중심으로 하루에</h3>
+            <p class="sub">오전에 홈페이지와 대시보드를 먼저 완성하고, 오후에 쇼츠·롱폼 제작과 LLM Wiki로 마무리해요.</p>
             <div class="timeline">
               <div class="tl am">
                 <div class="tl-time">09:00 ~ 12:00</div>
-                <div class="tl-title">오전 · 1~2강</div>
-                <div class="tl-desc">일정·할 일 비서 + 블로그·SNS 자동화 → 지식창고(LLM Wiki) + 홈페이지 배포</div>
+                <div class="tl-title">오전 · 홈페이지 + 대시보드</div>
+                <div class="tl-desc">내 홈페이지 제작·배포 + 나만의 대시보드 만들기 (묶어서 먼저 완성)</div>
               </div>
               <div class="tl lunch">
                 <div class="tl-time">12:00 ~ 13:30</div>
@@ -737,8 +737,8 @@
               </div>
               <div class="tl pm">
                 <div class="tl-time">13:30 ~ 16:30</div>
-                <div class="tl-title">오후 · 3~4강</div>
-                <div class="tl-desc">캐릭터 시트 + 쇼츠·롱폼 영상 → 나만의 대시보드 + 하루 루틴 발표</div>
+                <div class="tl-title">오후 · 쇼츠·롱폼 → LLM Wiki</div>
+                <div class="tl-desc">쇼츠·롱폼 영상 제작 → 나만의 지식창고(LLM Wiki) 구축으로 마무리</div>
               </div>
             </div>
           </div>
@@ -819,8 +819,8 @@
     const FREE = (kind, time) => E('free', time, `무료 설치 체험반 (${kind})`, '무료 설치', 'Aside + Grok 설치 입문 체험 · 무료');
     const ONLINE = (n) => E('online', '20:00~22:00', `격주 온라인 미팅 #${n}`, `온라인 미팅 #${n}`, '지역 무관 온라인 소통 · 활용 공유 · 무료');
     const ONEDAY = (kind, extra = '') => [
-      E('oneday', '09:00~12:00', `하루 완성 원데이 (${kind}) · 오전`, '원데이 오전', `1~2강 · 150,000원 (얼리버드 120,000원)${extra}`),
-      E('oneday', '13:30~16:30', `하루 완성 원데이 (${kind}) · 오후`, '원데이 오후', `3~4강 · 총 6시간 · 정원 4~6명${extra}`)
+      E('oneday', '09:00~12:00', `하루 완성 원데이 (${kind}) · 오전`, '원데이 오전', `홈페이지 + 대시보드 만들기 · 150,000원 (얼리버드 120,000원)${extra}`),
+      E('oneday', '13:30~16:30', `하루 완성 원데이 (${kind}) · 오후`, '원데이 오후', `쇼츠·롱폼 제작 → LLM Wiki 마무리 · 정원 4~6명${extra}`)
     ];
     const TUE = (gen, n, note = '') => [
       E('regular', '10:00~12:00', `${gen}기 화 오전 ${n}차시${note}`, `${gen}기 화오전 ${n}`, '4주 정규 입문반 · 주 1회 2시간'),
