@@ -635,7 +635,7 @@
                   <tr data-go="p-free"><td class="t-name">무료 설치 체험반</td><td class="t-price">무료</td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">월 2회 (평일 목 19:30 · 주말 일 15:30)</td><td class="t-pt" data-k="포인트">매월 말일 다음 달 일괄 공지 · Aside + Grok 설치 입문 체험</td></tr>
                   <tr data-go="p-online"><td class="t-name">격주 온라인 미팅</td><td class="t-price">무료</td><td class="t-status"><span class="status st-com">커뮤니티</span></td><td class="t-sch" data-k="일정">격주 목 20:00~22:00 (1/7·1/21, 2/11·2/25)</td><td class="t-pt" data-k="포인트">지역 무관 온라인 소통 · 활용 공유</td></tr>
                   <tr data-go="p-mogakco"><td class="t-name">모각코</td><td class="t-price">5,000원</td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">매주 목 오전 09~13시 / 오후 14~18시</td><td class="t-pt" data-k="포인트">공간·음료 실비 · 각자 집중 작업 (강의 아님)</td></tr>
-                  <tr data-go="p-oneday"><td class="t-name">하루 완성 원데이 (1~4강)</td><td class="t-price">150,000원<small>얼리버드 120,000원</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">총 6시간 (09:00~12:00 / 13:30~16:30) · 주말 1/10, 2/21 · 평일 1/13, 2/17</td><td class="t-pt" data-k="포인트">정원 4~6명 · 얼리버드 3만 원 할인</td></tr>
+                  <tr data-go="p-oneday"><td class="t-name">하루 완성 원데이 (1~4강)</td><td class="t-price">150,000원<small>얼리버드 120,000원 (~1/3)</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">총 6시간 (09:00~12:00 / 13:30~16:30) · 주말 1/10, 2/21 · 평일 1/13, 2/17</td><td class="t-pt" data-k="포인트">정원 4~6명 · 1월 ~1/3(일) 23:59 / 2월~ D-7 자정</td></tr>
                   <tr data-go="p-regular"><td class="t-name">4주 정규 입문반</td><td class="t-price">120,000원<small>회당 3만 원 꼴</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">주 1회 2시간 × 4회 (화 10:00 · 화 19:30 · 토 15:30)</td><td class="t-pt" data-k="포인트">정원 5명 내외 · Grok 구독료 별도</td></tr>
                   <tr data-go="p-coaching"><td class="t-name">1:1 맞춤 코칭</td><td class="t-price">40,000원<small>1시간 · 30분 2만</small></td><td class="t-status"><span class="status st-ok">확정</span></td><td class="t-sch" data-k="일정">월 · 수 낮 예약제 · 1명</td><td class="t-pt" data-k="포인트">쿠폰제: 5h→1h 무료 · 10h→2h 무료</td></tr>
                   <tr data-go="p-influencer"><td class="t-name">인플루언서반 (4주)</td><td class="t-price">20~24만 원<small>수료생 우대 18만 원</small></td><td class="t-status"><span class="status st-rev">검토 중</span></td><td class="t-sch" data-k="일정">개강 일정 추후 확정 · 정원 4명 이내</td><td class="t-pt" data-k="포인트">블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 AI 자동화</td></tr>
@@ -819,7 +819,7 @@
     const FREE = (kind, time) => E('free', time, `무료 설치 체험반 (${kind})`, '무료 설치', 'Aside + Grok 설치 입문 체험 · 무료');
     const ONLINE = (n) => E('online', '20:00~22:00', `격주 온라인 미팅 #${n}`, `온라인 미팅 #${n}`, '지역 무관 온라인 소통 · 활용 공유 · 무료');
     const ONEDAY = (kind, extra = '') => [
-      E('oneday', '09:00~12:00', `하루 완성 원데이 (${kind}) · 오전`, '원데이 오전', `홈페이지 + 대시보드 만들기 · 150,000원 (얼리버드 120,000원)${extra}`),
+      E('oneday', '09:00~12:00', `하루 완성 원데이 (${kind}) · 오전`, '원데이 오전', `홈페이지 + 대시보드 만들기 · 150,000원 (얼리버드 120,000원 · 1월 ~1/3 23:59 / 2월~ D-7)${extra}`),
       E('oneday', '13:30~16:30', `하루 완성 원데이 (${kind}) · 오후`, '원데이 오후', `쇼츠·롱폼 제작 → LLM Wiki 마무리 · 정원 4~6명${extra}`)
     ];
     const TUE = (gen, n, note = '') => [
@@ -1004,7 +1004,7 @@
     function renderOD() {
       $('#od-price').innerHTML = state.od === 'early'
         ? '<span class="price" style="color:var(--blue)">120,000</span><span class="price-unit">원</span><span class="price-was">150,000원</span><span class="price-save">3만 원 할인</span>'
-        : '<span class="price">150,000</span><span class="price-unit">원</span><span class="tag">얼리버드 120,000원</span>';
+        : '<span class="price">150,000</span><span class="price-unit">원</span><span class="tag">얼리버드 120,000원 (~1/3 23:59 · 2월~ D-7)</span>';
     }
     odBtns.forEach((b) => b.addEventListener('click', () => { state.od = b.dataset.od; press(odBtns, b); renderOD(); }));
 
