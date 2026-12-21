@@ -718,12 +718,12 @@
               <td class="pt-cost">5,000원 <span class="tag-confirmed">확정</span></td>
               <td>공간·음료 실비 · 각자 집중 작업 (강의 아님)</td>
             </tr>
-            <tr>
-              <td class="pt-name">대표 원데이 클래스</td>
-              <td>2~2.5시간 (토 오전 10:00~12:30)</td>
+            <tr class="highlight">
+              <td class="pt-name">하루 완성 원데이 (1~4강)</td>
+              <td>5~6시간 전일 압축 (일 11:00~17:00 · 월 1~2회)</td>
               <td>4~6명</td>
-              <td class="pt-cost">40,000원 <span class="tag-est">예상</span></td>
-              <td>주제별 핵심 결과물 1개 당일 완성</td>
+              <td class="pt-cost">150,000원 <span class="tag-confirmed">확정</span></td>
+              <td>얼리버드 120,000원 할인 · 정규 1~4강 전체 1일 완주</td>
             </tr>
             <tr class="highlight">
               <td class="pt-name">정규 입문반 (4주)</td>
@@ -752,7 +752,7 @@
 
       <div class="callout teal-box">
         <div>📌</div>
-        <div><strong>가격 계단과 정원 원칙:</strong> <strong>무료(0원) → 모각코(5천 원, 자율 작업) → 원데이(4만 원) → 정규 입문(12만 원) → 인플루언서반(4명 이내 · 20~24만 원) → 1:1 코칭(8~10만 원)</strong>으로 선을 분명히 나누어, 소수정예 밀착도와 수익 구조를 함께 지킵니다.</div>
+        <div><strong>가격 계단과 정원 원칙:</strong> <strong>무료(0원) → 모각코(5천 원, 자율 작업) → 정규 입문(12만 원) · 하루 완성 원데이(15만 원 / 얼리버드 12만 원) → 인플루언서반(4명 이내 · 20~24만 원) → 1:1 코칭(8~10만 원)</strong>으로 선을 분명히 나누어, 소수정예 밀착도와 수익 구조를 함께 지킵니다.</div>
       </div>
     </section>
 
@@ -873,14 +873,14 @@
             </tr>
             <tr>
               <td class="day-col">토</td>
-              <td><span class="slot-chip b-orange">대표 원데이 클래스</span><span class="slot-meta">10:00~12:30 (1/16·23·30, 2/20·27)</span></td>
+              <td><span class="slot-chip b-gray">휴식 / 수업 준비</span><span class="slot-meta">오후 정규 주말반 준비</span></td>
               <td><span class="slot-chip b-blue">정규 주말반</span><span class="slot-meta">15:30~17:30 (4기 1월 / 5기 2월)</span></td>
               <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">추가 일정 없음</span></td>
             </tr>
             <tr>
               <td class="day-col">일</td>
               <td><span class="slot-chip b-gray">등산 모임</span><span class="slot-meta">08:00~10:00 (고정)</span></td>
-              <td><span class="slot-chip b-green">월 1회 무료 설치반 (주말)</span><span class="slot-meta">15:30~17:30 · 1/3(일), 2/14(일)</span></td>
+              <td><span class="slot-chip b-orange">하루 완성 원데이</span> <span class="slot-chip b-green">무료설치(월1)</span><span class="slot-meta">원데이 11~17시(1/10·24, 2/21) / 설치 15:30(1/3, 2/14)</span></td>
               <td><span class="slot-chip b-gray">휴식</span><span class="slot-meta">주간 정리</span></td>
             </tr>
           </tbody>
@@ -991,7 +991,10 @@
             { type: 'existing', time: '10:00', label: '3기 토 오전 종강' },
             { type: 'regular', time: '15:30', label: '4기 주말반 1차시' }
           ],
-          10: [{ type: 'existing', time: '08:00', label: '등산 모임' }],
+          10: [
+            { type: 'existing', time: '08:00', label: '등산 모임' },
+            { type: 'oneday', time: '11:00~17:00', label: '하루 완성 원데이 (1~4강)' }
+          ],
           11: [
             { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '[외부] 독서모임' }
@@ -1033,7 +1036,10 @@
             { type: 'oneday', time: '10:00', label: '대표 원데이 #2' },
             { type: 'regular', time: '15:30', label: '4기 주말반 3차시' }
           ],
-          24: [{ type: 'existing', time: '08:00', label: '등산 모임' }],
+          24: [
+            { type: 'existing', time: '08:00', label: '등산 모임' },
+            { type: 'oneday', time: '11:00~17:00', label: '하루 완성 원데이 (1~4강)' }
+          ],
           25: [
             { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '독서모임 / 미정 강의' }
@@ -1112,7 +1118,10 @@
             { type: 'oneday', time: '10:00', label: '대표 원데이 (2월 #1)' },
             { type: 'regular', time: '15:30', label: '5기 주말반 1차시' }
           ],
-          21: [{ type: 'existing', time: '08:00', label: '등산 모임' }],
+          21: [
+            { type: 'existing', time: '08:00', label: '등산 모임' },
+            { type: 'oneday', time: '11:00~17:00', label: '하루 완성 원데이 (1~4강)' }
+          ],
           22: [
             { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '독서모임 / 미정 강의' }
