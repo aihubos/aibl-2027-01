@@ -25,6 +25,8 @@
       --purple-bg: #F3E8FF;
       --red: #F04452;
       --red-bg: #FFEBEE;
+      --pink: #DB2777;
+      --pink-bg: #FCE7F3;
       --border: #E5E8EB;
       --radius-lg: 22px;
       --radius-md: 16px;
@@ -220,6 +222,7 @@
     .b-orange { background: var(--orange-bg); color: var(--orange); }
     .b-purple { background: var(--purple-bg); color: var(--purple); }
     .b-red { background: var(--red-bg); color: var(--red); }
+    .b-pink { background: var(--pink-bg); color: var(--pink); }
     .b-gray { background: #F2F4F6; color: var(--text-secondary); }
 
     /* Price Table */
@@ -369,6 +372,45 @@
       font-size: 12px;
     }
     table.tt tr:last-child td { border-bottom: none; }
+    .price-table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    table.pt {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+    table.pt th, table.pt td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.pt th {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    table.pt tr:last-child td { border-bottom: none; }
+    table.pt tr.highlight { background: #F8FBFF; }
+    .pt-name { font-weight: 800; color: var(--text-primary); }
+    .pt-cost { font-weight: 800; color: var(--blue); white-space: nowrap; }
+    .tag-confirmed {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      background: var(--blue-bg); color: var(--blue);
+      padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+    }
+    .tag-est {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      background: #F2F4F6; color: var(--text-secondary);
+      padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+    }
     .day-col {
       font-weight: 800;
       color: var(--text-primary);
@@ -514,6 +556,7 @@
     .ev.coaching { background: var(--purple-bg); color: var(--purple); }
     .ev.existing { background: #E5E8EB; color: #4E5968; }
     .ev.warn { background: var(--red-bg); color: var(--red); }
+    .ev.influencer { background: var(--pink-bg); color: var(--pink); }
     .ev.hidden { display: none; }
 
     /* Callout & Roadmap */
@@ -632,89 +675,80 @@
     <section class="card" id="pricing">
       <div class="section-head">
         <div>
-          <h2>1. 프로그램 가격표 (안)</h2>
-          <p>무료 체험과 5천 원 모각코로 문턱을 낮추고, 원데이 · 4주 정규 · 1:1 코칭 간 가격 계단이 겹치지 않게 설계했습니다.</p>
+          <h2>1. 1·2월 예상 가격표 (한눈에 보기)</h2>
+          <p>무료 설치반과 5천 원 모각코로 문턱을 낮추고, 원데이 · 정규 입문 · 인플루언서반(4명 이내) · 심화 · 1:1 코칭까지 가격 계단이 겹치지 않게 정리했습니다.</p>
         </div>
         <span class="badge b-blue">성인 전용 · 동탄 오피스</span>
       </div>
 
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="price-top">
-            <span class="badge b-green">STEP 1 · 유입</span>
-            <span class="badge b-gray">월 2회 고정</span>
-          </div>
-          <div class="price-name">무료 설치 체험반</div>
-          <div class="price-amount">무료<span>/ 2시간</span></div>
-          <div class="price-meta">매월 평일 1회(목 19:30) · 주말 1회(일 15:30)</div>
-          <div class="price-desc">Aside와 Grok Bot을 내 컴퓨터에 설치하고 첫 자동화 명령을 직접 실행해 보는 입문 체험.</div>
-          <div class="price-note">매월 1일 정기 공지 · 노쇼 방지 예약금(참석 시 환불) 권장</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-top">
-            <span class="badge b-teal">자율 작업</span>
-            <span class="badge b-gray">매주 목요일</span>
-          </div>
-          <div class="price-name">모각코 (모여서 각자 코딩)</div>
-          <div class="price-amount">5,000원<span>/ 반당 4시간</span></div>
-          <div class="price-meta">오전 09:00~13:00 · 오후 14:00~18:00</div>
-          <div class="price-desc">동탄 오피스에서 함께 모여 각자 AI 작업·프로젝트에 몰입하는 공간·음료 실비 모임.</div>
-          <div class="price-note">강의·무제한 Q&amp;A가 아닌 각자 집중 작업 (종료 전 20분 짧은 공유)</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-top">
-            <span class="badge b-orange">STEP 2 · 체험 전환</span>
-            <span class="badge b-gray">토 오전</span>
-          </div>
-          <div class="price-name">대표 원데이 클래스</div>
-          <div class="price-amount">40,000원<span>/ 2.5시간 (그룹)</span></div>
-          <div class="price-meta">토요일 10:00~12:30 (1/16·23·30, 2/20·27)</div>
-          <div class="price-desc">정규 기수를 기다리지 않고 나만의 AI 비서·블로그·홈페이지 중 핵심 결과물 1개를 바로 완성.</div>
-          <div class="price-note">3~5만 원대 그룹 단가 기준 (4만 원 추천)</div>
-        </div>
-
-        <div class="price-card featured">
-          <div class="price-top">
-            <span class="badge b-blue">STEP 3 · 메인 정규</span>
-            <span class="badge b-blue">추천</span>
-          </div>
-          <div class="price-name">4주 정규 기수반</div>
-          <div class="price-amount">120,000원<span>/ 4주 (총 8시간)</span></div>
-          <div class="price-meta">주 1회 2시간 · 화 오전/저녁 · 토 오후</div>
-          <div class="price-desc">비서·자동화 → 지식창고·홈페이지 → 쇼츠·롱폼 → 대시보드까지 4주 완주 &amp; 공유회.</div>
-          <div class="price-note">회당 3만 원 꼴 · 6명 내외 소규모 밀착 실습</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-top">
-            <span class="badge b-orange">STEP 4 · 심화</span>
-            <span class="badge b-gray">4주 과정</span>
-          </div>
-          <div class="price-name">4주 심화반 (사장님·인플루언서)</div>
-          <div class="price-amount">240,000원<span>/ 4주 (안)</span></div>
-          <div class="price-meta">수료생 · 자영업자 · 1인 기업 대상</div>
-          <div class="price-desc">실제 내 사업·채널에 바로 붙이는 업무 자동화, 콘텐츠 파이프라인, 고객 응대·대시보드 고도화.</div>
-          <div class="price-note">설 연휴 이후 5기 개강 시점(2월 중순) 첫 개설 검토</div>
-        </div>
-
-        <div class="price-card">
-          <div class="price-top">
-            <span class="badge b-purple">STEP 5 · 맞춤</span>
-            <span class="badge b-gray">월·수 낮 예약제</span>
-          </div>
-          <div class="price-name">1:1 맞춤 코칭</div>
-          <div class="price-amount">8~10만 원<span>/ 2시간</span></div>
-          <div class="price-meta">일반 10만 · 정규 수료생 8만 (1시간 5만)</div>
-          <div class="price-desc">개인 목표·업무에 맞춘 1:1 집중 세팅 및 문제 해결. 비즈니스 구축형은 12만 원(3회 30만).</div>
-          <div class="price-note">3회 패키지 21만 원(수료생) · 체력 보호를 위해 주 2~3건 상한</div>
-        </div>
+      <div class="price-table-wrap">
+        <table class="pt">
+          <thead>
+            <tr>
+              <th>과정</th>
+              <th>구성 · 시간</th>
+              <th>정원</th>
+              <th>비용</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="pt-name">무료 설치 체험반</td>
+              <td>2시간 (매달 평일 1회 · 주말 1회)</td>
+              <td>소규모</td>
+              <td class="pt-cost">무료 <span class="tag-confirmed">확정</span></td>
+              <td>매월 1일 공지 · Aside + Grok 설치 입문 체험</td>
+            </tr>
+            <tr>
+              <td class="pt-name">모각코 (모여서 각자 코딩)</td>
+              <td>4~5시간 (목 오전 09~13 / 오후 14~18)</td>
+              <td>사무실 정원 내</td>
+              <td class="pt-cost">5,000원 <span class="tag-confirmed">확정</span></td>
+              <td>공간·음료 실비 · 각자 집중 작업 (강의 아님)</td>
+            </tr>
+            <tr>
+              <td class="pt-name">대표 원데이 클래스</td>
+              <td>2~2.5시간 (토 오전 10:00~12:30)</td>
+              <td>4~6명</td>
+              <td class="pt-cost">40,000원 <span class="tag-est">예상</span></td>
+              <td>주제별 핵심 결과물 1개 당일 완성</td>
+            </tr>
+            <tr class="highlight">
+              <td class="pt-name">정규 입문반 (4주)</td>
+              <td>주 1회 2시간 × 4회 (화 오전·저녁 / 토 오후)</td>
+              <td>5명 내외</td>
+              <td class="pt-cost">120,000원 <span class="tag-confirmed">확정</span></td>
+              <td>회당 3만 원 꼴 · Grok 구독료 별도</td>
+            </tr>
+            <tr class="highlight">
+              <td class="pt-name">인플루언서반 (4주)</td>
+              <td>주 1회 2시간 × 4회 (수 오전 10:00 후보)</td>
+              <td><strong>4명 이내</strong></td>
+              <td class="pt-cost">20~24만 원 <span class="tag-est">예상</span></td>
+              <td>수료생 우대 18만 원 · 블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 자동화</td>
+            </tr>
+            <tr>
+              <td class="pt-name">심화 / 사장님반 (4주)</td>
+              <td>주 1회 2시간 × 4회</td>
+              <td><strong>4명 이내</strong></td>
+              <td class="pt-cost">240,000원 <span class="tag-est">예상</span></td>
+              <td>자영업·1인 기업 맞춤형 AI 에이전트 구축</td>
+            </tr>
+            <tr>
+              <td class="pt-name">1:1 맞춤 코칭</td>
+              <td>1시간 / 2시간 (월·수 낮 예약제)</td>
+              <td>1명</td>
+              <td class="pt-cost">5만 / 8~10만 원 <span class="tag-est">예상</span></td>
+              <td>일반 10만 · 수료생 8만 · 3회 패키지 21만 원 (예상)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="callout teal-box">
         <div>📌</div>
-        <div><strong>가격 계단과 경계 원칙:</strong> <strong>무료설치(0원) → 모각코(5천 원, 각자 작업) → 원데이(4만 원, 그룹) → 정규 4주(12만 원) → 1:1 코칭(8~10만 원)</strong>으로 역할을 분리해, 그룹 수업과 1:1 코칭이 서로 가격을 깎아먹지 않게 설계했습니다.</div>
+        <div><strong>가격 계단과 정원 원칙:</strong> <strong>무료(0원) → 모각코(5천 원, 자율 작업) → 원데이(4만 원) → 정규 입문(12만 원) → 인플루언서반(4명 이내 · 20~24만 원) → 심화반(24만 원) → 1:1(8~10만 원)</strong>으로 선을 분명히 나누어, 소수정예 밀착도와 수익 구조를 함께 지킵니다.</div>
       </div>
     </section>
 
@@ -817,7 +851,7 @@
             </tr>
             <tr>
               <td class="day-col">수</td>
-              <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">1/6 3기 종강 후 1/13~ 오픈</span></td>
+              <td><span class="slot-chip b-pink">인플루언서반 (후보)</span><span class="slot-meta">10:00~12:00 · 4명 이내 (1/13~2/3, 4주)</span></td>
               <td><span class="slot-chip b-purple">1:1 코칭 슬롯</span><span class="slot-meta">14:00~16:00 예약제 (주 2~3건 상한)</span></td>
               <td><span class="slot-chip b-gray">기존 일정</span><span class="slot-meta">1/6 3기 종강 · 미정 시스템 강의</span></td>
             </tr>
@@ -867,6 +901,7 @@
         <div class="filters" id="calFilters">
           <button class="filter-btn active" data-filter="all">전체</button>
           <button class="filter-btn" data-filter="regular">4·5기 정규</button>
+          <button class="filter-btn" data-filter="influencer">인플루언서반</button>
           <button class="filter-btn" data-filter="free">무료 설치반</button>
           <button class="filter-btn" data-filter="mogakko">모각코</button>
           <button class="filter-btn" data-filter="oneday">원데이</button>
@@ -960,7 +995,10 @@
             { type: 'regular', time: '10:00', label: '4기 화 오전 2차시' },
             { type: 'regular', time: '19:30', label: '4기 화 저녁 2차시' }
           ],
-          13: [{ type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' }],
+          13: [
+            { type: 'influencer', time: '10:00', label: '[예상] 인플루언서반 1차시 (4명)' },
+            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' }
+          ],
           14: [
             { type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' },
             { type: 'free', time: '19:30', label: '[1월 평일] 무료 설치반' }
@@ -980,7 +1018,8 @@
             { type: 'regular', time: '19:30', label: '4기 화 저녁 3차시' }
           ],
           20: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
+            { type: 'influencer', time: '10:00', label: '[예상] 인플루언서반 2차시 (4명)' },
+            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
           ],
           21: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
@@ -999,7 +1038,8 @@
             { type: 'regular', time: '19:30', label: '4기 화 저녁 4차시(종강)' }
           ],
           27: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
+            { type: 'influencer', time: '10:00', label: '[예상] 인플루언서반 3차시 (4명)' },
+            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
           ],
           28: [{ type: 'mogakko', time: '09~13 / 14~18', label: '목 모각코 (오전·오후)' }],
@@ -1027,7 +1067,8 @@
             { type: 'existing', time: '19:00', label: '독서모임 / 미정 강의' }
           ],
           3: [
-            { type: 'coaching', time: '10:00~16:00', label: '1:1 코칭 슬롯' },
+            { type: 'influencer', time: '10:00', label: '[예상] 인플루언서반 4차시(종강)' },
+            { type: 'coaching', time: '14:00~16:00', label: '1:1 코칭 슬롯' },
             { type: 'existing', time: '19:00', label: '[미정] 시스템 강의' }
           ],
           4: [
